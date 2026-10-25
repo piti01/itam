@@ -1,0 +1,32 @@
+<?php
+
+return [
+    'history' => 'Supporthistorie',
+    'entries' => ':count Einträge',
+    'none' => 'Noch keine Support-Einträge vorhanden.',
+    'entry' => 'Eintrag',
+    'type' => 'Art',
+    'title' => 'Titel',
+    'title_placeholder' => 'Kurzbeschreibung',
+    'description' => 'Beschreibung',
+    'recorded_by' => 'Erfasst von',
+    'delete_confirm' => 'Diesen Support-Eintrag wirklich löschen?',
+    'edit_hint' => 'Eintrag anklicken zum Bearbeiten',
+    'add' => 'Eintrag hinzufügen',
+    'created' => 'Support-Eintrag wurde hinzugefügt.',
+    'updated' => 'Support-Eintrag wurde aktualisiert.',
+    'deleted' => 'Support-Eintrag wurde gelöscht.',
+    // Übersicht „Veraltete Geräte"
+    'overview_title' => 'Veraltete Geräte',
+    'expiring_soon' => 'Garantie läuft aus',
+    'within_days' => 'in den nächsten :days Tagen',
+    'retired' => 'Ausgemustert',
+    'retired_meta' => 'Aus dem Betrieb genommen',
+    'expired_meta' => 'Garantiezeit überschritten',
+    'filter_label' => 'Anzeigen',
+    'filter_all' => 'Alle veralteten Geräte',
+    'filter_retired' => 'Ausgemustert',
+    'filter_expired' => 'Garantie abgelaufen',
+    'filter_expiring' => 'Läuft aus in :days Tagen',
+    'none_found' => 'Keine veralteten Geräte.',
+];

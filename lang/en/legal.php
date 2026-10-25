@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'index_title' => 'Legal pages',
+    'page' => 'Page',
+    'public_url' => 'Public address',
+    'updated_at' => 'Last changed',
+    'edit_title' => 'Edit :title',
+    'view_page' => 'View page',
+    'heading' => 'Heading',
+    'content' => 'Content (HTML)',
+    'saved' => 'Text has been saved. Disallowed markup was removed in the process.',
+    'allowed_title' => 'Which HTML is allowed?',
+    'allowed_intro' => 'On saving, the content is reduced to plain text markup. Disallowed markup is removed silently – after saving, the field therefore contains the cleaned text.',
+    'allowed' => 'Allowed',
+    'allowed_list' => 'Paragraphs and headings (p, h1–h6), lists (ul, ol, li), emphasis (strong, em), tables (table, tr, th, td), links (a href), br, hr',
+    'removed' => 'Removed',
+    'removed_list' => 'Scripts (script), styling (style, style=, class=), event attributes (onclick= etc.), embedded content (iframe, object), forms and PHP blocks',
+    'links' => 'Links',
+    'links_list' => 'Only http, https, mailto and tel',
+    'to_login' => 'To the sign-in page',
+    'language' => 'Language',
+    'other_versions' => 'Other language versions',
+    'edit_title_lang' => 'Edit :title (:language)',
+    'missing_hint' => 'If a translation is missing, the German version is shown.',
+];

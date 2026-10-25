@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'index_title' => 'Rechtstexte',
+    'page' => 'Seite',
+    'public_url' => 'Öffentliche Adresse',
+    'updated_at' => 'Zuletzt geändert',
+    'edit_title' => ':title bearbeiten',
+    'view_page' => 'Seite ansehen',
+    'heading' => 'Überschrift',
+    'content' => 'Inhalt (HTML)',
+    'saved' => 'Text wurde gespeichert. Nicht erlaubte Auszeichnungen wurden dabei entfernt.',
+    'allowed_title' => 'Welches HTML ist erlaubt?',
+    'allowed_intro' => 'Beim Speichern wird der Inhalt auf reine Textauszeichnung reduziert. Nicht erlaubte Auszeichnungen werden dabei stillschweigend entfernt – nach dem Speichern steht im Feld also der bereinigte Text.',
+    'allowed' => 'Erlaubt',
+    'allowed_list' => 'Absätze und Überschriften (p, h1–h6), Listen (ul, ol, li), Hervorhebungen (strong, em), Tabellen (table, tr, th, td), Verweise (a href), br, hr',
+    'removed' => 'Wird entfernt',
+    'removed_list' => 'Skripte (script), Stilangaben (style, style=, class=), Ereignis-Attribute (onclick= usw.), eingebettete Inhalte (iframe, object), Formulare und PHP-Blöcke',
+    'links' => 'Verweise',
+    'links_list' => 'Nur http, https, mailto und tel',
+    'to_login' => 'Zur Anmeldung',
+    'language' => 'Sprache',
+    'other_versions' => 'Andere Sprachfassungen',
+    'edit_title_lang' => ':title (:language) bearbeiten',
+    'missing_hint' => 'Fehlt eine Übersetzung, wird die deutsche Fassung angezeigt.',
+];

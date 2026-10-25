@@ -1,0 +1,32 @@
+<?php
+
+return [
+    'history' => 'Support history',
+    'entries' => ':count entries',
+    'none' => 'No support entries yet.',
+    'entry' => 'Entry',
+    'type' => 'Type',
+    'title' => 'Title',
+    'title_placeholder' => 'Short description',
+    'description' => 'Description',
+    'recorded_by' => 'Recorded by',
+    'delete_confirm' => 'Really delete this support entry?',
+    'edit_hint' => 'Click an entry to edit it',
+    'add' => 'Add entry',
+    'created' => 'Support entry has been added.',
+    'updated' => 'Support entry has been updated.',
+    'deleted' => 'Support entry has been deleted.',
+    // "Aging devices" overview
+    'overview_title' => 'Aging devices',
+    'expiring_soon' => 'Warranty expiring',
+    'within_days' => 'within the next :days days',
+    'retired' => 'Retired',
+    'retired_meta' => 'Taken out of service',
+    'expired_meta' => 'warranty period exceeded',
+    'filter_label' => 'Show',
+    'filter_all' => 'All aging devices',
+    'filter_retired' => 'Retired',
+    'filter_expired' => 'Warranty expired',
+    'filter_expiring' => 'Expiring within :days days',
+    'none_found' => 'No aging devices.',
+];

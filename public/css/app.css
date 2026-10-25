@@ -1,0 +1,665 @@
+/* =================================================================
+   IT-Assetmanagement – Design-System v2
+   Corporate, hochglänzend, schlicht. Wenig Farbe, dünne serifenlose
+   Schrift, kantigere Flächen. Ohne Build-Schritt (reines CSS).
+   ================================================================= */
+
+:root {
+    /* Zurückhaltender grüner Akzent – sonst neutrale Grautöne */
+    --accent: #15795a;
+    --accent-dark: #0f5c44;
+    --accent-tint: #eef4f1;
+    --accent-line: #cfe0d8;
+
+    /* Neutrale Skala */
+    --ink: #16191c;
+    --ink-2: #3c4248;
+    --ink-3: #6b727a;
+    --ink-4: #9aa1a9;
+
+    --paper: #ffffff;
+    --bg: #f4f5f7;
+    --line: #e3e6ea;
+    --line-2: #eef0f3;
+
+    /* Dunkle Seitenleiste (Graphit, leichter Glanz) */
+    --side-1: #232a30;
+    --side-2: #171c21;
+    --side-ink: #aeb6bf;
+    --side-ink-strong: #ffffff;
+
+    --danger: #b22a21;
+    --danger-bg: #fbeceb;
+    --warn: #8a5a00;
+    --warn-bg: #fbf2dd;
+    --info: #1c5b78;
+    --info-bg: #e9f1f6;
+
+    --radius: 4px;
+    --radius-sm: 3px;
+
+    --shadow-sm: 0 1px 1px rgba(16, 24, 32, .04), 0 1px 2px rgba(16, 24, 32, .06);
+    --shadow-md: 0 2px 6px rgba(16, 24, 32, .07), 0 8px 24px rgba(16, 24, 32, .06);
+    --shadow-lg: 0 12px 40px rgba(16, 24, 32, .18);
+
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "Inter", Roboto, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+a { color: var(--accent-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { color: var(--ink); font-weight: 600; line-height: 1.25; margin: 0 0 .5rem; letter-spacing: -.01em; }
+h1 { font-size: 1.4rem; font-weight: 500; }
+h2 { font-size: 1.08rem; }
+h3 { font-size: .96rem; }
+
+/* ---------- App-Layout ---------- */
+.app { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+
+.sidebar {
+    background: linear-gradient(180deg, var(--side-1), var(--side-2));
+    color: var(--side-ink);
+    padding: 1.1rem .85rem;
+    display: flex; flex-direction: column; gap: .15rem;
+    position: sticky; top: 0; height: 100vh;
+    border-right: 1px solid #0d1115;
+}
+
+.brand {
+    display: flex; flex-direction: column; align-items: center; gap: .7rem;
+    padding: .15rem .5rem 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    margin-bottom: .85rem;
+    text-align: center;
+}
+.brand .name { font-weight: 500; color: #fff; line-height: 1.15; font-size: .95rem; letter-spacing: .01em; }
+
+/* Optionales Mandantenlogo – mittig unter dem Titel, über dem Trennstrich */
+.brand-logo { max-width: 100%; }
+.brand-logo img { display: block; margin: 0 auto; max-width: 100%; max-height: 56px; }
+
+.nav a {
+    display: block;
+    padding: .5rem .7rem;
+    border-radius: var(--radius-sm);
+    color: var(--side-ink);
+    font-weight: 400; font-size: .88rem;
+    text-decoration: none;
+    border-left: 2px solid transparent;
+}
+.nav a:hover { background: rgba(255, 255, 255, .05); color: var(--side-ink-strong); }
+.nav a.active { background: rgba(255, 255, 255, .07); color: #fff; border-left-color: var(--accent); font-weight: 500; }
+.nav .nav-group {
+    margin-top: 1rem; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em;
+    color: #6f7882; padding: 0 .7rem .3rem; font-weight: 500;
+}
+
+.sidebar-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .08); font-size: .78rem; color: var(--side-ink); }
+.sidebar-footer .user { color: #fff; font-weight: 500; }
+
+/* ---------- Hauptbereich ---------- */
+.main { display: flex; flex-direction: column; min-width: 0; }
+
+.topbar {
+    background: linear-gradient(180deg, #ffffff, #fbfcfd);
+    border-bottom: 1px solid var(--line);
+    padding: .8rem 1.6rem;
+    display: flex; align-items: center; gap: 1rem;
+    position: sticky; top: 0; z-index: 20;
+    min-height: 56px;
+}
+.topbar .page-title { font-size: 1.05rem; font-weight: 500; letter-spacing: -.01em; }
+.topbar .spacer { flex: 1; }
+.menu-toggle { display: none; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .35rem .55rem; cursor: pointer; }
+
+.content { padding: 1.6rem; max-width: 1240px; width: 100%; }
+
+/* ---------- Karten ---------- */
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+/*
+ * Abstand zwischen untereinanderliegenden Seitenblöcken – identisch zum
+ * seitlichen Abstand der Raster (.grid gap: 1.25rem). Es gibt drei Blockarten:
+ * Kasten (.card), Raster (.grid) und Formular (form – umschließt seine Karten,
+ * z. B. Bearbeiten-Formular gefolgt vom Kasten „löschen").
+ */
+.card + .card, .card + .grid, .card + form,
+.grid + .card, .grid + .grid, .grid + form,
+form + .card, form + .grid, form + form { margin-top: 1.25rem; }
+
+/*
+ * Innerhalb eines Rasters nicht: dort erzeugt bereits gap den Abstand. Ohne
+ * diese Rücknahme bekäme die zweite Spalte einen Versatz nach unten und stünde
+ * nicht mehr auf gleicher Höhe wie die erste.
+ *
+ * Die Selektoren müssen die Blockart wiederholen (.grid > .card + .card statt
+ * .grid > * + *): Sonst ist die Spezifität geringer als die der Regel darüber
+ * und die Rücknahme greift nicht.
+ */
+.grid > .card + .card, .grid > .card + .grid, .grid > .card + form,
+.grid > .grid + .card, .grid > .grid + .grid, .grid > .grid + form,
+.grid > form + .card, .grid > form + .grid, .grid > form + form { margin-top: 0; }
+.card-header {
+    padding: .9rem 1.25rem; border-bottom: 1px solid var(--line-2);
+    display: flex; align-items: center; gap: .75rem;
+    background: linear-gradient(180deg, #fff, #fcfdfd);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+.card-header h2, .card-header h3 { margin: 0; }
+.card-body { padding: 1.25rem; }
+.card-body--flush { padding: 0; }
+.card-header .spacer { flex: 1; }
+
+.grid { display: grid; gap: 1.25rem; }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ---------- Statistik-Kacheln ---------- */
+.stat {
+    background: linear-gradient(180deg, #ffffff, #fafbfc);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.05rem 1.2rem; box-shadow: var(--shadow-sm);
+}
+.stat .label { color: var(--ink-3); font-size: .76rem; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.stat .value { font-size: 1.9rem; font-weight: 300; color: var(--ink); margin-top: .25rem; letter-spacing: -.02em; }
+.stat .value.accent { color: var(--accent-dark); }
+.stat .meta { font-size: .76rem; color: var(--ink-4); margin-top: .15rem; }
+
+/* ---------- Buttons (kantig) ---------- */
+.btn {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .5rem .9rem; border-radius: var(--radius-sm);
+    border: 1px solid transparent; font: inherit; font-weight: 500; font-size: .85rem;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+    transition: background .12s, border-color .12s, box-shadow .12s;
+    letter-spacing: .01em;
+}
+.btn-primary { background: linear-gradient(180deg, #1c8865, var(--accent)); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+.btn-primary:hover { background: linear-gradient(180deg, var(--accent), var(--accent-dark)); text-decoration: none; }
+.btn-secondary { background: #fff; color: var(--ink-2); border-color: var(--line); }
+.btn-secondary:hover { background: #f7f9fa; border-color: #d3d8de; text-decoration: none; }
+.btn-ghost { background: transparent; color: var(--ink-2); border-color: transparent; }
+.btn-ghost:hover { background: #f1f3f5; text-decoration: none; }
+.btn-danger { background: linear-gradient(180deg, #c33329, var(--danger)); color: #fff; }
+.btn-danger:hover { background: var(--danger); text-decoration: none; }
+.btn-sm { padding: .3rem .55rem; font-size: .79rem; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn-row { display: flex; gap: .55rem; flex-wrap: wrap; }
+
+/* ---------- Tabellen ---------- */
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: .86rem; }
+table.data th, table.data td { text-align: left; padding: .62rem .85rem; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
+table.data thead th {
+    background: #fafbfc; color: var(--ink-3); font-weight: 500; font-size: .72rem;
+    text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--line);
+}
+table.data tbody tr:hover { background: #f8fafb; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.asset-tag { font-family: var(--mono); font-size: .8rem; color: var(--ink-2); font-weight: 500; }
+
+/* ---------- Badges / Status ---------- */
+.badge { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .5rem; border-radius: 2px; font-size: .73rem; font-weight: 500; border: 1px solid transparent; letter-spacing: .01em; }
+.badge-green { background: var(--accent-tint); color: var(--accent-dark); border-color: var(--accent-line); }
+.badge-gray { background: #f0f2f4; color: var(--ink-2); border-color: var(--line); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border-color: #efdca8; }
+.badge-danger { background: var(--danger-bg); color: var(--danger); border-color: #f0c7c3; }
+.badge-info { background: var(--info-bg); color: var(--info); border-color: #bcd8e4; }
+
+/* ---------- Formulare ---------- */
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.25rem; }
+.field { display: flex; flex-direction: column; gap: .3rem; position: relative; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: .8rem; font-weight: 500; color: var(--ink-2); }
+.field label .req { color: var(--danger); }
+.field .hint { font-size: .74rem; color: var(--ink-4); }
+input[type=text], input[type=email], input[type=password], input[type=date], input[type=number], input[type=search], select, textarea {
+    width: 100%; padding: .52rem .65rem;
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    font: inherit; font-size: .88rem; background: #fff; color: var(--ink);
+    transition: border-color .12s, box-shadow .12s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+textarea { resize: vertical; min-height: 88px; }
+.field .error { color: var(--danger); font-size: .76rem; }
+input.is-invalid, select.is-invalid, textarea.is-invalid { border-color: var(--danger); }
+
+/* Autocomplete-Vorschläge (Vorlagen) */
+.suggest-box {
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 30;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md); margin-top: 2px; max-height: 240px; overflow-y: auto; display: none;
+}
+.suggest-box.open { display: block; }
+.suggest-box .item { padding: .5rem .65rem; cursor: pointer; font-size: .86rem; border-bottom: 1px solid var(--line-2); }
+.suggest-box .item:last-child { border-bottom: none; }
+.suggest-box .item:hover, .suggest-box .item.active { background: var(--accent-tint); }
+.suggest-box .item small { color: var(--ink-3); }
+
+/* ---------- Alerts ---------- */
+.alert { padding: .75rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; border: 1px solid transparent; font-size: .86rem; }
+.alert-success { background: var(--accent-tint); color: var(--accent-dark); border-color: var(--accent-line); }
+.alert-error { background: var(--danger-bg); color: var(--danger); border-color: #f0c7c3; }
+.alert-info { background: var(--info-bg); color: var(--info); border-color: #bcd8e4; }
+
+/* ---------- Toolbar ---------- */
+.toolbar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.toolbar .search { flex: 1; min-width: 220px; }
+.toolbar .spacer { flex: 1; }
+/*
+ * Auswahlfelder sind global 100 % breit (Formularlayout). In der Filterleiste
+ * sollen sie sich stattdessen an ihrem Inhalt orientieren, damit alles in eine
+ * Zeile passt.
+ */
+.toolbar select { width: auto; flex: 0 0 auto; max-width: 14rem; }
+
+/* ---------- Detail / Definition list ---------- */
+.dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.4rem; }
+.dl dt { color: var(--ink-3); font-size: .82rem; }
+.dl dd { margin: 0; color: var(--ink); font-weight: 400; }
+
+/* ---------- Auth / Login ---------- */
+.auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: linear-gradient(180deg, #eef1f3, #f4f5f7); }
+.auth-card { width: 100%; max-width: 390px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); overflow: hidden; }
+.auth-head { background: linear-gradient(165deg, var(--side-1), var(--side-2)); color: #fff; padding: 1.6rem; text-align: center; }
+/* Optionales Mandantenlogo statt des früheren Signets */
+.auth-logo { margin: 0 auto .8rem; }
+.auth-logo img { display: block; max-height: 64px; max-width: 220px; margin: 0 auto; }
+
+/* Pflichtlinks unter der Anmeldung bzw. am Fuß der Seitenleiste */
+.auth-legal { text-align: center; margin: .7rem 0 0; font-size: .8rem; color: var(--ink-3); }
+
+/* Sprachauswahl innerhalb der Anmeldebox, abgesetzt vom Formular */
+.auth-lang {
+    margin-top: 1.1rem; padding-top: .9rem;
+    border-top: 1px solid var(--line-2);
+    text-align: center; font-size: .82rem; color: var(--ink-3);
+}
+.auth-lang a { color: var(--ink-3); }
+.auth-lang a.is-current { color: var(--accent-dark); font-weight: 500; }
+
+/* Anmeldebox oben ausrichten statt mittig – sonst rutschen die Fußlinks weit nach unten */
+.auth-wrap { align-content: start; padding-top: 8vh; }
+.sidebar-legal { margin: .9rem 0 0; font-size: .74rem; color: var(--side-ink); }
+.sidebar-legal a { color: var(--side-ink); }
+.sidebar-legal a:hover { color: #fff; }
+
+/* Rechtstexte: Fließtext lesbar halten, unabhängig vom eingegebenen HTML */
+.legal-text { line-height: 1.65; }
+.legal-text h1, .legal-text h2, .legal-text h3 { margin: 1.5rem 0 .5rem; }
+.legal-text h1:first-child, .legal-text h2:first-child { margin-top: 0; }
+.legal-text p { margin: 0 0 .9rem; }
+.legal-text ul, .legal-text ol { margin: 0 0 .9rem 1.25rem; }
+.legal-text table { border-collapse: collapse; margin: 0 0 .9rem; }
+.legal-text th, .legal-text td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; }
+.auth-head h1 { color: #fff; font-size: 1.15rem; font-weight: 500; margin: 0; }
+.auth-head p { margin: .25rem 0 0; color: var(--side-ink); font-size: .82rem; }
+.auth-body { padding: 1.5rem; }
+.auth-body .field { margin-bottom: 1rem; }
+
+/* ---------- QR ---------- */
+.qr-box { display: inline-block; background: #fff; padding: .3rem; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.qr-box svg { display: block; width: 100%; height: auto; }
+/* kleiner QR in der Geräteliste */
+.qr-thumb { width: 38px; height: 38px; display: block; border: 1px solid var(--line); border-radius: 2px; padding: 2px; background: #fff; }
+.qr-thumb svg { width: 100%; height: 100%; display: block; }
+a.qr-thumb:hover { border-color: var(--accent); }
+
+/* =================================================================
+   Etiketten / Sticker – sachlich-seriöses B2B-Inventaretikett
+   (eckig, klare Rahmen-Kästchen, QR rechts)
+   ================================================================= */
+.label-sheet { display: flex; flex-wrap: wrap; gap: 5mm; }
+
+.sticker {
+    /* Standardmaß; konkrete Größe wird per Format überschrieben */
+    width: 50mm; height: 25mm;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "owner owner"
+        "ident qr";
+    color: #14181c;
+    background: #fff;
+    border: 0.4mm solid #14181c;   /* kräftiger, seriöser Rahmen */
+    border-radius: 0;              /* eckig – keine Abrundungen */
+    overflow: hidden;
+}
+
+/* Kopfblock: „Eigentum der/von“ + Name + Telefon (volle Breite) */
+/*
+ * Die beiden Trennlinien laufen bewusst nicht bis an die Kanten (siehe
+ * ::after). Sonst wirken sie wie ein angeschnittener Rahmen, wenn das
+ * Etikett im Drucker minimal versetzt sitzt.
+ */
+.sticker .owner {
+    grid-area: owner;
+    padding: 1.3mm 1.8mm;
+    min-width: 0;
+    position: relative;
+}
+.sticker .owner::after {
+    content: '';
+    position: absolute;
+    left: 4mm; right: 4mm; bottom: 0;
+    height: 0.3mm;
+    background: #14181c;
+}
+.sticker .owner .owner-pre {
+    font-size: 2mm; font-weight: 600; color: #3c4248; letter-spacing: .04em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sticker .owner .owner-name {
+    font-size: 2.9mm; font-weight: 700; color: #0c0f12; line-height: 1.12; margin-top: .3mm;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* Inventarnummer (links, mit Label), QR-Kästchen (rechts) */
+.sticker .ident {
+    grid-area: ident;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 1mm 1.8mm;
+    min-width: 0;
+}
+.sticker .ident .ident-label {
+    font-size: 2.4mm; font-weight: 700; color: #14181c; letter-spacing: .03em;
+    text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sticker .ident .tag {
+    font-family: var(--mono);
+    /* 5,13mm = 5% kleiner als die ursprünglichen 5,4mm, damit auch lange
+       Inventarnummern (vierstelliges Mandantenpräfix) vollständig passen.
+       Wert ist in AssetZpl gespiegelt. */
+    font-size: 5.13mm; font-weight: 700; color: #000; letter-spacing: .01em; margin-top: .6mm;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sticker .ident .asset-name {
+    font-size: 2mm; font-weight: 500; color: #6b727a; margin-top: .7mm;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.sticker .qr {
+    grid-area: qr;
+    display: flex; align-items: center; justify-content: flex-end;
+    /*
+     * Rechts 4mm: Der QR-Code schließt damit bündig mit dem Ende der
+     * Trennlinie ab – .owner::after läuft ebenfalls 4mm vor der Kante aus.
+     * Unten etwas mehr Abstand als oben, das setzt den Code einen Hauch
+     * höher. Beide Werte sind in AssetZpl gespiegelt.
+     */
+    padding: 0.5mm 4mm 1.5mm 1mm;
+    background: #fff;
+}
+.sticker .qr svg { display: block; width: var(--qr, 16mm); height: var(--qr, 16mm); }
+
+.format-pick { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+
+/* Rahmen der Druckansicht – im Druck (siehe @media print) auf 0 gesetzt */
+.print-page { padding: 1rem; }
+
+details > summary { cursor: pointer; display: inline-flex; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::marker { content: ''; }
+
+/* =================================================================
+   Supporthistorie – jeder Eintrag ist als Ganzes anklickbar
+   ================================================================= */
+.support-list { display: flex; flex-direction: column; gap: .5rem; }
+
+.support-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+
+/*
+ * Der komplette Eintrag ist die Schaltfläche – es gibt bewusst keinen
+ * separaten „Bearbeiten"-Knopf mehr. display:block überschreibt die
+ * allgemeine details-Regel weiter oben.
+ */
+.support-item > summary {
+    display: block;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding: .7rem 2rem .75rem .85rem;
+}
+.support-item > summary::-webkit-details-marker { display: none; }
+.support-item > summary::marker { content: ''; }
+.support-item > summary:hover { background: #fafbfc; }
+.support-item > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Aufklapp-Pfeil rechts, dreht sich beim Öffnen */
+.support-item > summary::after {
+    content: '';
+    position: absolute; top: 1.05rem; right: 1rem;
+    width: .42rem; height: .42rem;
+    border-right: 1.5px solid var(--ink-3);
+    border-bottom: 1.5px solid var(--ink-3);
+    transform: rotate(45deg);
+    transition: transform .12s ease;
+}
+.support-item[open] > summary { background: #fafbfc; border-bottom: 1px solid var(--line); }
+.support-item[open] > summary::after { transform: rotate(-135deg); }
+
+/* Nur-Lese-Ansicht: gleiche Optik, aber nicht anklickbar */
+.support-item-static { padding: .7rem .85rem .75rem; }
+
+.support-item-edit { padding: .85rem; }
+
+.support-entry-meta {
+    display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+    font-size: .82rem;
+}
+.support-entry-meta .spacer { flex: 1; }
+.support-entry-title { font-weight: 500; margin-top: .35rem; }
+.support-entry .muted { font-size: .86rem; margin-top: .2rem; }
+
+.muted { color: var(--ink-3); }
+.text-center { text-align: center; }
+.mt { margin-top: 1.25rem; }
+.mb { margin-bottom: 1.25rem; }
+.nowrap { white-space: nowrap; }
+.empty-state { text-align: center; padding: 2.75rem 1rem; color: var(--ink-3); }
+.empty-state p { margin: .25rem 0 1rem; }
+
+/* ---------- Pagination ---------- */
+.pagination { display: flex; gap: .25rem; flex-wrap: wrap; list-style: none; padding: 0; margin: 1.25rem 0 0; }
+.pagination a, .pagination span { display: inline-flex; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; color: var(--ink-2); font-size: .82rem; }
+.pagination .active span { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pagination .disabled span { opacity: .45; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 880px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; z-index: 50; left: 0; top: 0; bottom: 0; width: 248px; transform: translateX(-100%); transition: transform .2s ease; height: 100%; }
+    .app.nav-open .sidebar { transform: translateX(0); box-shadow: var(--shadow-lg); }
+    .menu-toggle { display: inline-flex; }
+    .scrim { display: none; position: fixed; inset: 0; background: rgba(16,24,32,.5); z-index: 40; }
+    .app.nav-open .scrim { display: block; }
+    .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .content { padding: 1rem; }
+}
+@media (min-width: 881px) { .scrim { display: none; } }
+
+/* ---------- Druck (Etiketten) ---------- */
+@media print {
+    .sidebar, .topbar, .no-print, .scrim { display: none !important; }
+    .app { display: block; }
+    .content { padding: 0; max-width: none; }
+    .card { border: none; box-shadow: none; }
+
+    /*
+     * Wichtig: Seitenränder komplett nullen. Sonst addieren sich body-Margin
+     * und der Rahmen der Druckansicht zur Etikettenhöhe – das Etikett passt
+     * dann nicht mehr auf die Seite und läuft über mehrere Seiten.
+     */
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        width: auto !important;
+        height: auto !important;
+    }
+    .print-page { padding: 0 !important; margin: 0 !important; }
+
+    .label-sheet { display: block !important; gap: 0 !important; margin: 0 !important; padding: 0 !important; }
+    .sticker {
+        margin: 0 !important;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+}
+
+/* ---------- Cookie-Hinweis (rein informativ, siehe partials/cookie-notice) ---------- */
+.cookie-notice {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    padding: .85rem 1.25rem;
+    background: #fff; border-top: 1px solid var(--line);
+    box-shadow: 0 -2px 10px rgba(16,24,32,.08);
+    font-size: .82rem; color: var(--ink-2);
+}
+.cookie-notice-text { flex: 1; min-width: 260px; line-height: 1.5; }
+.cookie-notice[hidden] { display: none; }
+@media print { .cookie-notice { display: none !important; } }
+
+/* --------------------------------------------------------------------------
+ |  Produkt-Key-Verschlüsselung: Reveal-Element und Passwort-Modal
+ * ----------------------------------------------------------------------- */
+.pk-reveal { display: inline-flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.pk-mask { word-break: break-all; }
+.pk-reveal-btn { white-space: nowrap; }
+
+.pk-modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(16, 24, 32, .45); padding: 1rem;
+}
+.pk-modal {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow-lg); width: 100%; max-width: 24rem; padding: 1.25rem;
+}
+.pk-modal-title { margin: 0 0 .4rem; font-size: 1.05rem; }
+.pk-modal-text { margin: 0 0 .8rem; }
+.pk-modal-input {
+    width: 100%; box-sizing: border-box; padding: .5rem .6rem;
+    border: 1px solid var(--line); border-radius: var(--radius-sm); font: inherit;
+}
+.pk-modal-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pk-modal-error { margin: .5rem 0 0; }
+.pk-modal-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
+
+/* --------------------------------------------------------------------------
+ |  Kleine Hilfsklassen (ersetzen bisherige inline style="…"-Attribute)
+ * ----------------------------------------------------------------------- */
+.row-link { cursor: pointer; }
+.p-0 { padding: 0; }
+.mt-0 { margin-top: 0; }
+.fw-500 { font-weight: 500; }
+.fs-sm { font-size: .8rem; }
+
+/* Heller Text für Schaltflächen auf der dunklen Seitenleiste. */
+.btn-sidebar { color: #dff0e8; border-color: rgba(255, 255, 255, .25); }
+
+/* Hinweistext unter Formularblöcken (früher inline margin/max-width). */
+.form-note { max-width: 46rem; margin-top: 1rem; }
+.form-note.tight { margin-top: .5rem; }
+
+/* --------------------------------------------------------------------------
+ |  Nutzerdokumentation (docs/show.blade.php)
+ |  Zwei Spalten: dauerhaft sichtbares Inhaltsverzeichnis + Suche links,
+ |  Fließtext rechts. Hervorhebungsboxen und Treffermarkierung der Suche.
+ * ----------------------------------------------------------------------- */
+.docs { display: grid; grid-template-columns: 260px 1fr; gap: 1.75rem; align-items: start; }
+
+/* Linke Spalte: klebt beim Scrollen unter der Kopfleiste (56px hoch). */
+.docs-nav { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 88px); overflow: auto; }
+
+.docs-search { margin: 0 0 1rem; }
+.docs-search-label {
+    display: block; font-size: .74rem; font-weight: 500; letter-spacing: .02em;
+    text-transform: uppercase; color: var(--ink-4); margin-bottom: .35rem;
+}
+.docs-search-input {
+    width: 100%; box-sizing: border-box; padding: .5rem .6rem;
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    font: inherit; background: var(--paper);
+}
+.docs-search-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.docs-search-count { margin: .4rem 0 0; font-size: .78rem; color: var(--ink-3); }
+
+.docs-toc-head {
+    font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-4); padding: 0 0 .35rem; margin-bottom: .35rem;
+    border-bottom: 1px solid var(--line);
+}
+.docs-toc { display: flex; flex-direction: column; }
+.docs-toc-link {
+    display: block; padding: .3rem .5rem; border-left: 2px solid transparent;
+    color: var(--ink-2); font-size: .86rem; line-height: 1.35; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.docs-toc-link:hover { background: var(--line-2); text-decoration: none; color: var(--ink); }
+.docs-toc-link.active { border-left-color: var(--accent); background: var(--accent-tint); color: var(--accent-dark); font-weight: 500; }
+.docs-toc-link[hidden] { display: none; }
+.docs-toc-h3 { padding-left: 1.25rem; font-size: .82rem; color: var(--ink-3); }
+
+.docs-noresult { margin: .75rem .5rem; font-size: .86rem; color: var(--ink-3); }
+
+/* Rechte Spalte: der eigentliche Text. */
+.docs-body { max-width: 52rem; }
+.docs-body section { padding-bottom: 1.4rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--line-2); scroll-margin-top: 72px; }
+.docs-body section:last-child { border-bottom: 0; }
+.docs-body section[hidden] { display: none; }
+.docs-body h2 { font-size: 1.16rem; margin: 0 0 .6rem; }
+.docs-body h3 { margin: 1.1rem 0 .4rem; }
+.docs-body p { margin: 0 0 .7rem; color: var(--ink-2); }
+.docs-body ul { margin: 0 0 .7rem; padding-left: 1.2rem; color: var(--ink-2); }
+.docs-body li { margin-bottom: .3rem; }
+.docs-body a { text-decoration: underline; }
+
+/* Trefferhervorhebung der Suche. */
+mark.docs-hl { background: #fde68a; color: inherit; border-radius: 2px; padding: 0 .1em; }
+
+/* Hervorhebungsboxen: Info (blau), Tipp (grün), Achtung (bernstein). */
+.doc-box {
+    border: 1px solid var(--line); border-left-width: 3px; border-radius: var(--radius-sm);
+    padding: .75rem .9rem; margin: 0 0 1rem; background: var(--paper);
+}
+.doc-box > :last-child { margin-bottom: 0; }
+.doc-box-label {
+    display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .05em;
+    text-transform: uppercase; margin-bottom: .35rem;
+}
+.doc-box p { margin: 0 0 .5rem; }
+.doc-box-info { border-left-color: var(--info); background: var(--info-bg); }
+.doc-box-info .doc-box-label { color: var(--info); }
+.doc-box-tip { border-left-color: var(--accent); background: var(--accent-tint); }
+.doc-box-tip .doc-box-label { color: var(--accent-dark); }
+.doc-box-warn { border-left-color: var(--warn); background: var(--warn-bg); }
+.doc-box-warn .doc-box-label { color: var(--warn); }
+
+@media (max-width: 880px) {
+    .docs { grid-template-columns: 1fr; gap: 1rem; }
+    .docs-nav { position: static; max-height: none; overflow: visible; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .docs-toc { max-height: 40vh; overflow: auto; }
+}
