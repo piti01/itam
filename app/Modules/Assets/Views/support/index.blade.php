@@ -17,8 +17,8 @@
     </div>
 
     <form method="GET" action="{{ route('support.index') }}" class="toolbar">
-        <span class="muted fs-sm">{{ __('support.filter_label') }}</span>
-        <select name="filter" data-autosubmit>
+        <label for="filter" class="muted fs-sm">{{ __('support.filter_label') }}</label>
+        <select name="filter" id="filter" data-autosubmit>
             <option value="all" @selected($filter === 'all')>{{ __('support.filter_all') }}</option>
             <option value="retired" @selected($filter === 'retired')>{{ __('support.filter_retired') }}</option>
             <option value="expired" @selected($filter === 'expired')>{{ __('support.filter_expired') }}</option>
@@ -26,6 +26,7 @@
                 <option value="{{ $w }}" @selected($filter === (string) $w)>{{ __('support.filter_expiring', ['days' => $w]) }}</option>
             @endforeach
         </select>
+        <button type="submit" class="btn btn-secondary">{{ __('common.filter') }}</button>
     </form>
 
     <div class="card">
@@ -49,7 +50,7 @@
                             @foreach ($assets as $asset)
                                 <tr data-href="{{ route('assets.show', $asset) }}" class="row-link">
                                     <td class="asset-tag">{{ $asset->asset_tag }}</td>
-                                    <td>{{ $asset->name }}</td>
+                                    <td><a class="row-title" href="{{ route('assets.show', $asset) }}">{{ $asset->name }}</a></td>
                                     <td>{{ $asset->category?->name ?? '—' }}</td>
                                     @if(auth()->user()->isAdmin())<td>{{ $asset->tenant?->name ?? '—' }}</td>@endif
                                     <td class="nowrap">

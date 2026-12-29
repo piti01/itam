@@ -55,8 +55,8 @@
                     </div>
                 </div>
 
-                <div id="permission-field" class="mt">
-                    <label>{{ __('user.permissions') }}</label>
+                <div id="permission-field" class="field mt" role="group" aria-labelledby="permission-label">
+                    <span class="field-label" id="permission-label">{{ __('user.permissions') }}</span>
                     <span class="hint">{{ __('user.permissions_hint') }}</span>
                     @foreach (\App\Models\User::PERMISSIONS as $key => $caption)
                         <label style="display:flex;align-items:center;gap:.5rem;font-weight:400;margin-top:.45rem">
@@ -66,10 +66,10 @@
                     @endforeach
                 </div>
 
-                <div class="btn-row mt">
-                    <button class="btn btn-primary">{{ __('common.save') }}</button>
-                    <a href="{{ route('users.index') }}" class="btn btn-ghost">{{ __('common.cancel') }}</a>
-                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary">{{ __('common.save') }}</button>
+                <a href="{{ route('users.index') }}" class="btn btn-ghost">{{ __('common.cancel') }}</a>
             </div>
         </div>
     </form>

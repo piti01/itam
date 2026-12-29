@@ -19,7 +19,7 @@
                         <tbody>
                             @foreach ($tenants as $tenant)
                                 <tr data-href="{{ route('tenants.show', $tenant) }}" style="cursor:pointer">
-                                    <td><strong>{{ $tenant->name }}</strong><div class="muted" style="font-size:.8rem">{{ $tenant->slug }}</div></td>
+                                    <td><strong><a class="row-title" href="{{ route('tenants.show', $tenant) }}">{{ $tenant->name }}</a></strong><div class="muted" style="font-size:.8rem">{{ $tenant->slug }}</div></td>
                                     <td>{{ $tenant->contact_name ?: '—' }}<div class="muted" style="font-size:.8rem">{{ $tenant->contact_email }}</div></td>
                                     <td class="num">{{ $tenant->users_count }}</td>
                                     <td class="num">{{ $tenant->assets_count }}</td>

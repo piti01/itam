@@ -18,7 +18,7 @@
                     <tbody>
                         @foreach ($pages as $page)
                             <tr data-href="{{ route('legal.edit', $page) }}" style="cursor:pointer">
-                                <td><strong>{{ $page->title }}</strong></td>
+                                <td><strong><a class="row-title" href="{{ route('legal.edit', $page) }}">{{ $page->title }}</a></strong></td>
                                 <td><span class="badge badge-gray">{{ $page->localeLabel() }}</span></td>
                                 <td class="muted">{{ $page->url() }}</td>
                                 <td class="muted nowrap">{{ $page->updated_at?->format('d.m.Y H:i') ?? '—' }}</td>

@@ -93,4 +93,10 @@ class SourceRulesTest extends TestCase
             );
         }
     }
+
+    public function test_readme_shows_the_preview(): void
+    {
+        $this->assertStringContainsString('](.github/preview.webp)', file_get_contents(base_path('README.md')));
+        $this->assertSame('image/webp', getimagesize(base_path('.github/preview.webp'))['mime']);
+    }
 }

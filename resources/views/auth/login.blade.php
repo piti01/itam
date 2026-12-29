@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-<div class="auth-wrap">
+<main class="auth-wrap">
     <div class="auth-card">
         <div class="auth-head">
             @if (($tenant ?? null)?->logoUrl())
@@ -21,7 +21,7 @@
         </div>
         <div class="auth-body">
             @if ($errors->any())
-                <div class="alert alert-error">{{ $errors->first() }}</div>
+                <div class="alert alert-error" role="alert">{{ $errors->first() }}</div>
             @endif
 
             <form method="POST" action="{{ ($tenant ?? null) ? route('login.tenant.store', $tenant->slug) : route('login') }}">
@@ -45,7 +45,7 @@
             <div class="auth-lang">
                 @foreach (config('assetmanagement.locales') as $code => $caption)
                     <a href="{{ request()->fullUrlWithQuery(['lang' => $code]) }}"
-                       @class(['is-current' => app()->getLocale() === $code])>{{ $caption }}</a>
+                       lang="{{ $code }}" hreflang="{{ $code }}" @if (app()->getLocale() === $code) class="is-current" aria-current="true" @endif>{{ $caption }}</a>
                     @if (! $loop->last)<span aria-hidden="true">·</span>@endif
                 @endforeach
             </div>
@@ -56,7 +56,7 @@
         <span aria-hidden="true">·</span>
         <a href="{{ route('legal.show', 'datenschutz') }}">{{ __('common.privacy') }}</a>
     </p>
-</div>
+</main>
 @include('partials.cookie-notice')
 </body>
 </html>

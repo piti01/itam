@@ -10,6 +10,7 @@ composer install                              # mit dev-Paketen
 php artisan test                              # SQLite im Speicher, braucht keine .env
 php artisan test --filter=AssetAccessTest
 .github/dependencies.sh check                 # Pakete, Schwachstellen, Tests, Views und Routen
+php .github/preview.php                       # Vorschaubild der README neu rendern, braucht Firefox
 ```
 
 Die CI führt die Tests mit PHP 8.4 und 8.5 aus, jeweils gegen SQLite und MariaDB.
@@ -33,6 +34,7 @@ Die CI führt die Tests mit PHP 8.4 und 8.5 aus, jeweils gegen SQLite und MariaD
 | `lang/de`, `lang/en` | Alle Texte der Oberfläche |
 | `resources/views/docs/` | Anleitung für Benutzer, deutsch und englisch |
 | `public/js`, `public/css` | Werden so ausgeliefert, wie sie sind |
+| `interface.md` | Gestaltungsregeln und BITV 2.0, vor jeder Änderung an der Oberfläche lesen |
 
 ## Regeln
 
@@ -54,6 +56,11 @@ Die CI führt die Tests mit PHP 8.4 und 8.5 aus, jeweils gegen SQLite und MariaD
 11. **Ohne Test keine Änderung.** Jede Ergänzung und jede Korrektur bringt ihren Test im selben Commit mit. Jede neue
     Route bekommt einen, dass Gäste, Unbefugte und fremde Mandanten abgewiesen werden, jede Fehlerkorrektur einen, der
     ohne sie fehlschlägt. Was sich nicht automatisch testen lässt, von Hand prüfen und offen sagen.
+12. **Oberfläche nach `interface.md`.** Anordnung beibehalten, eckig und flach, vorhandene Klassen nutzen.
+13. **BITV 2.0 ist Pflicht.** Jede neue Entwicklung und jede Änderung an der Oberfläche erfüllt die BITV 2.0 (EN 301 549,
+    WCAG 2.1 AA). Neue Seiten in `AccessibilityTest` aufnehmen und zusätzlich von Hand nach `interface.md` prüfen.
+14. **Vorschau aktuell halten.** Nach jeder Änderung an der Oberfläche (Views, CSS, Texte) `php .github/preview.php`
+    ausführen, das Bild ansehen und `.github/preview.webp` im selben Commit mitnehmen. Nur erfundene Daten zeigen.
 
 ## Vor dem Abschluss
 

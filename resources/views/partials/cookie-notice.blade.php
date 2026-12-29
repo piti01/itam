@@ -10,7 +10,7 @@
     Das Ausblenden wird im localStorage vermerkt, nicht in einem Cookie –
     so entsteht durch den Hinweis kein zusätzlicher Cookie.
 --}}
-<div id="cookie-notice" class="cookie-notice" hidden>
+<div id="cookie-notice" class="cookie-notice" role="region" aria-label="{{ __('cookie.title') }}" hidden>
     <div class="cookie-notice-text">
         <strong>{{ __('cookie.title') }}</strong>
         {{ __('cookie.body') }}

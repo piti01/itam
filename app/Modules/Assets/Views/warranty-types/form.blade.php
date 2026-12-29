@@ -42,10 +42,10 @@
                     </div>
                 </div>
 
-                <div class="btn-row mt">
-                    <button class="btn btn-primary">{{ __('common.save') }}</button>
-                    <a href="{{ route('warranty-types.index') }}" class="btn btn-ghost">{{ __('common.cancel') }}</a>
-                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary">{{ __('common.save') }}</button>
+                <a href="{{ route('warranty-types.index') }}" class="btn btn-ghost">{{ __('common.cancel') }}</a>
             </div>
         </div>
     </form>

@@ -16,8 +16,21 @@ Buchstaben: `2026-12`, `2026-12a`, `2026-12b`.
 - Globale Vorlagen können nicht mehr auf Kategorien einzelner Mandanten verweisen.
 - Mandanten mit virtuellen Assets lassen sich nicht mehr löschen. Bisher verschwanden diese ohne Hinweis mit.
 
+**Oberfläche**
+
+- Ruhigeres, flaches Aussehen ohne Verläufe und Rundungen, mit hellerem Grau im Menü.
+- Formulare für Geräte, virtuelle Assets und Einstellungen sind in Abschnitte gegliedert. Speichern bleibt beim Scrollen
+  sichtbar, Abbrechen und Löschen stehen abgesetzt.
+- Barrieren nach BITV 2.0 abgebaut: vollständige Bedienung mit der Tastatur, sichtbarer Fokus, Sprunglink zum Inhalt,
+  beschriftete Filter und Felder, bessere Kontraste, nutzbar ab 320 px Breite.
+- Filter senden bei Bedienung mit der Tastatur nicht mehr schon beim Blättern, sondern über „Filtern“.
+
 **Behoben**
 
+- Das Menü ist für Administratoren auch auf niedrigen Bildschirmen vollständig sichtbar, und der Cookie-Hinweis verdeckt
+  Abmelden und Anleitung nicht mehr.
+- Die Kästen auf der Detailseite enden unten bündig.
+- Auf schmalen Bildschirmen lagen Schaltflächen der Detailseite außerhalb des sichtbaren Bereichs.
 - Der nächtliche Befehl `virtual-assets:expire` lief wegen eines Syntaxfehlers nie. Beim ersten Lauf nach dem Update
   wechseln alle inzwischen abgelaufenen virtuellen Assets auf „ausgelaufen“.
 - Das Recht „Supporteinträge anlegen“ wirkt: Es erlaubt Anlegen und Ändern im eigenen Mandanten. Löschen dürfen
@@ -36,6 +49,10 @@ Buchstaben: `2026-12`, `2026-12a`, `2026-12b`.
 
 - **PHP 8.4.1 oder neuer ist Pflicht**, PHP 8.3 wird nicht mehr unterstützt. PHP vor dem Update der Anwendung anheben.
 - Die Symfony-Pakete, auf denen Laravel aufbaut, wechseln von 7.4 auf 8.2.
+- `DB_CONNECTION` in der `.env` muss `mariadb` lauten. Die Verbindung `mysql` gibt es nicht mehr.
+- Die fünf Update-Migrationen vom Juli 2026 sind in die ursprünglichen Migrationen eingeflossen. **Vor dem Update** muss
+  `php artisan migrate:status` alle Migrationen als „Ran“ zeigen, sonst zuerst mit dem alten Stand `migrate` ausführen.
+  Neue Migrationen bringt diese Version nicht mit.
 - `MAIL_*` und `QUEUE_CONNECTION` in der `.env` haben keine Funktion und können entfallen.
 - In der nginx-Konfiguration `X-Frame-Options` auf `DENY` setzen, siehe [INSTALL.md](INSTALL.md).
 

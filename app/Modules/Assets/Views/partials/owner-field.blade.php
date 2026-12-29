@@ -13,7 +13,7 @@
     <label for="tenant_id">{{ __('common.tenant') }}</label>
     @if ($editing)
         {{-- Zuordnung bleibt beim Bearbeiten unveränderlich. --}}
-        <input type="text" value="{{ $record->isGlobal() ? __('common.global_all_tenants') : $record->tenant?->name }}" disabled>
+        <input type="text" id="tenant_id" value="{{ $record->isGlobal() ? __('common.global_all_tenants') : $record->tenant?->name }}" disabled>
         @if ($record->isGlobal())
             <span class="hint">{{ __('common.global_locked_hint') }}</span>
         @endif
@@ -28,7 +28,7 @@
         <span class="hint">{{ __('common.global_hint') }}</span>
     @else
         {{-- Mandanten-Admin: immer der eigene Mandant, keine Auswahl. --}}
-        <input type="text" value="{{ auth()->user()->tenant?->name }}" disabled>
+        <input type="text" id="tenant_id" value="{{ auth()->user()->tenant?->name }}" disabled>
     @endif
     @error('tenant_id')<span class="error">{{ $message }}</span>@enderror
 </div>

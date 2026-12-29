@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'select_all' => 'Select all',
     'index_title' => 'Print labels',
     'search_placeholder' => 'Search devices …',
     'format' => 'Label format',

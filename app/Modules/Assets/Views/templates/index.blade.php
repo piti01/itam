@@ -8,8 +8,8 @@
 
 @section('content')
     <form method="GET" action="{{ route('templates.index') }}" class="toolbar">
-        <input type="search" name="q" value="{{ $filters['q'] ?? '' }}" class="search" placeholder="{{ __('catalog.template_search') }}">
-        <select name="type" data-autosubmit>
+        <input type="search" name="q" aria-label="{{ __('common.search') }}" value="{{ $filters['q'] ?? '' }}" class="search" placeholder="{{ __('catalog.template_search') }}">
+        <select name="type" aria-label="{{ __('virtual.type') }}" data-autosubmit>
             <option value="">{{ __('catalog.all_types') }}</option>
             @foreach ($types as $key => $kind)
                 <option value="{{ $key }}" @selected(($filters['type'] ?? '') === $key)>{{ \App\Models\AssetTemplate::labelForType($key) }}</option>
@@ -36,8 +36,8 @@
                             @foreach ($templates as $template)
                                 @php($canEdit = auth()->user()->can('update', $template))
                                 <tr @if ($canEdit) data-href="{{ route('templates.edit', $template) }}" class="row-link" @endif>
-                                    <td><strong class="fw-500">{{ $template->name }}</strong></td>
-                                    <td><span class="badge {{ $template->isHardware() ? 'badge-gray' : 'badge-info' }}">{{ $template->typeLabel() }}</span></td>
+                                    <td>@if ($canEdit)<a class="row-title fw-500" href="{{ route('templates.edit', $template) }}">{{ $template->name }}</a>@else<span class="fw-500">{{ $template->name }}</span>@endif</td>
+                                    <td><span class="badge badge-gray">{{ $template->typeLabel() }}</span></td>
                                     <td class="muted">
                                         @if ($template->isHardware())
                                             {{ trim($template->manufacturer.' '.$template->model) ?: '—' }}
@@ -48,7 +48,7 @@
                                     <td>{{ $template->category?->name ?? '—' }}</td>
                                     <td>
                                         @if ($template->isGlobal())
-                                            <span class="badge badge-info">{{ __('common.global') }}</span>
+                                            <span class="badge badge-gray">{{ __('common.global') }}</span>
                                         @else
                                             {{ $template->tenant?->name ?? '—' }}
                                         @endif

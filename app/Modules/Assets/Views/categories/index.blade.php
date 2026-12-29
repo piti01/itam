@@ -19,11 +19,11 @@
                             @foreach ($categories as $category)
                                 @php($canEdit = auth()->user()->can('update', $category))
                                 <tr @if ($canEdit) data-href="{{ route('categories.edit', $category) }}" class="row-link" @endif>
-                                    <td>{{ $category->name }}</td>
+                                    <td>@if ($canEdit)<a class="row-title" href="{{ route('categories.edit', $category) }}">{{ $category->name }}</a>@else{{ $category->name }}@endif</td>
                                     <td><span class="badge badge-gray">{{ $category->typeLabel() }}</span></td>
                                     <td>
                                         @if ($category->isGlobal())
-                                            <span class="badge badge-info">{{ __('common.global') }}</span>
+                                            <span class="badge badge-gray">{{ __('common.global') }}</span>
                                         @else
                                             {{ $category->tenant?->name ?? '—' }}
                                         @endif

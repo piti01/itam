@@ -1,6 +1,14 @@
 <?php
 
 return [
+
+    // Filter names for screen readers
+    'age' => 'Age',
+    'support' => 'Support',
+
+    // Form sections
+    'section_product' => 'Manufacturer and serial number',
+    'section_purchase' => 'Purchase and warranty',
     'index_title' => 'Devices',
     'new' => 'New device',
     'edit' => 'Edit device',

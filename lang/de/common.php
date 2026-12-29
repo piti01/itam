@@ -23,6 +23,20 @@ return [
     'back' => 'Zurück',
     'logout' => 'Abmelden',
     'settings' => 'Einstellungen',
+    'actions' => 'Aktionen',
+
+    // Bedienung mit Tastatur und Screenreader
+    'skip_to_content' => 'Zum Inhalt springen',
+    'main_menu' => 'Hauptmenü',
+    'menu' => 'Menü',
+    'suggestions' => 'Vorschläge',
+    'pages' => 'Seiten',
+    'page_previous' => 'Vorherige Seite',
+    'page_next' => 'Nächste Seite',
+
+    // Abschnitte in Formularen
+    'section_basics' => 'Grunddaten',
+    'section_assignment' => 'Zuordnung',
 
     // Wiederkehrende Felder
     'name' => 'Name',

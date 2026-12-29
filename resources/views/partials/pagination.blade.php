@@ -1,11 +1,11 @@
 @php($elements = $elements ?? [])
 @if ($paginator->hasPages())
-    <nav class="no-print">
+    <nav class="no-print" aria-label="{{ __('common.pages') }}">
         <ul class="pagination">
             @if ($paginator->onFirstPage())
                 <li class="disabled"><span>&laquo;</span></li>
             @else
-                <li><a href="{{ $paginator->previousPageUrl() }}" rel="prev">&laquo;</a></li>
+                <li><a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="{{ __('common.page_previous') }}">&laquo;</a></li>
             @endif
 
             @foreach ($elements as $element)
@@ -15,7 +15,7 @@
                 @if (is_array($element))
                     @foreach ($element as $page => $url)
                         @if ($page == $paginator->currentPage())
-                            <li class="active"><span>{{ $page }}</span></li>
+                            <li class="active"><span aria-current="page">{{ $page }}</span></li>
                         @else
                             <li><a href="{{ $url }}">{{ $page }}</a></li>
                         @endif
@@ -24,7 +24,7 @@
             @endforeach
 
             @if ($paginator->hasMorePages())
-                <li><a href="{{ $paginator->nextPageUrl() }}" rel="next">&raquo;</a></li>
+                <li><a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="{{ __('common.page_next') }}">&raquo;</a></li>
             @else
                 <li class="disabled"><span>&raquo;</span></li>
             @endif

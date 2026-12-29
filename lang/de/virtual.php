@@ -8,6 +8,10 @@
 
 return [
 
+    // Abschnitte im Formular
+    'section_product' => 'Produktdaten',
+    'section_purchase' => 'Kauf und Ablauf',
+
     // Liste & Kopf
     'index_title' => 'Virtuelle Assets',
     'new' => 'Virtuelles Asset anlegen',

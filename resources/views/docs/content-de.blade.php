@@ -246,6 +246,17 @@
     </div>
 </section>
 
+<section id="tastatur">
+    <h2>Bedienung mit der Tastatur</h2>
+    <p>Alles lässt sich auch ohne Maus bedienen:</p>
+    <ul>
+        <li><strong>Tabulator</strong> springt zum nächsten Element, mit <strong>Umschalt</strong> zurück. Der erste Druck bietet „Zum Inhalt springen“ an.</li>
+        <li><strong>Enter</strong> öffnet einen Eintrag oder löst eine Schaltfläche aus.</li>
+        <li><strong>Pfeiltasten</strong> wählen in Listen und Vorschlägen, <strong>Escape</strong> schließt sie.</li>
+        <li>Haben Sie einen Filter mit der Tastatur gewählt, bestätigen Sie ihn mit <strong>Filtern</strong> oder <strong>Suchen</strong>.</li>
+    </ul>
+</section>
+
 <section id="hilfe">
     <h2>Noch Fragen?</h2>
     <p>

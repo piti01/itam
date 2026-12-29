@@ -7,6 +7,8 @@ Schlankes, modulares und sicheres IT-Assetmanagement auf Basis von **Laravel** u
 Artikelbeschreibung, Firmenname und Inventar-Nummer**. Der QR-Code öffnet nach dem
 Login direkt die Detailseite des Geräts.
 
+![Detailseite eines Geräts mit Menü, Stammdaten, verknüpfter Software und Notizen](.github/preview.webp)
+
 * **Kunde**: sieht alle Geräte seines Mandanten samt aller Infos. Einzelrechte erlauben
   zusätzlich, Etiketten zu drucken oder Geräte und virtuelle Assets zu verwalten.
 * **Mandanten-Administrator**: verwaltet Geräte, virtuelle Assets und

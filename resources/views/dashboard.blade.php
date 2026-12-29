@@ -75,7 +75,7 @@
                             @foreach ($recentAssets as $asset)
                                 <tr data-href="{{ route('assets.show', $asset) }}" style="cursor:pointer">
                                     <td class="asset-tag">{{ $asset->asset_tag }}</td>
-                                    <td>{{ $asset->name }}</td>
+                                    <td><a class="row-title" href="{{ route('assets.show', $asset) }}">{{ $asset->name }}</a></td>
                                     <td>{{ $asset->category?->name ?? '—' }}</td>
                                     @if(auth()->user()->isAdmin())<td>{{ $asset->tenant?->name ?? '—' }}</td>@endif
                                     <td><span class="badge {{ $asset->statusBadge() }}">{{ $asset->statusLabel() }}</span></td>

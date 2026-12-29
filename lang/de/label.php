@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'select_all' => 'Alle auswählen',
     'index_title' => 'Etiketten drucken',
     'search_placeholder' => 'Geräte suchen …',
     'format' => 'Etikettenformat',

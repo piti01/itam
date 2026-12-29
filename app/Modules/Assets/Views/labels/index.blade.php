@@ -4,7 +4,7 @@
 
 @section('content')
     <form method="GET" action="{{ route('labels.index') }}" class="toolbar">
-        <input type="search" name="q" value="{{ $filters['q'] ?? '' }}" class="search" placeholder="{{ __('label.search_placeholder') }}">
+        <input type="search" name="q" aria-label="{{ __('common.search') }}" value="{{ $filters['q'] ?? '' }}" class="search" placeholder="{{ __('label.search_placeholder') }}">
         <button type="submit" class="btn btn-secondary">{{ __('common.search') }}</button>
         <div class="spacer"></div>
         <div class="format-pick">
@@ -27,7 +27,7 @@
                     <table class="data">
                         <thead>
                             <tr>
-                                <th style="width:2.5rem"><input type="checkbox" data-toggle-all style="width:auto"></th>
+                                <th style="width:2.5rem"><input type="checkbox" data-toggle-all aria-label="{{ __('label.select_all') }}" style="width:auto"></th>
                                 <th>{{ __('asset.tag') }}</th>
                                 <th>{{ __('asset.label') }}</th>
                                 <th>{{ __('common.category') }}</th>
@@ -40,7 +40,7 @@
                                     {{-- Ankreuzen darf die Druckansicht nicht öffnen (Klicks auf das
                                          Kästchen werden vom Zeilen-Handler ausgenommen). --}}
                                     <td>
-                                        <input type="checkbox" class="pick" value="{{ $asset->id }}" style="width:auto">
+                                        <input type="checkbox" class="pick" value="{{ $asset->id }}" aria-label="{{ $asset->asset_tag }} – {{ $asset->name }}" style="width:auto">
                                     </td>
                                     <td class="asset-tag">{{ $asset->asset_tag }}</td>
                                     <td>{{ $asset->name }}</td>

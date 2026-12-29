@@ -15,9 +15,9 @@
                     <tbody>
                         @foreach ($users as $user)
                             <tr data-href="{{ route('users.edit', $user) }}" style="cursor:pointer">
-                                <td><strong>{{ $user->name }}</strong></td>
+                                <td><strong><a class="row-title" href="{{ route('users.edit', $user) }}">{{ $user->name }}</a></strong></td>
                                 <td>{{ $user->email }}</td>
-                                <td><span class="badge {{ $user->isAdmin() ? 'badge-info' : 'badge-gray' }}">{{ $user->roleLabel() }}</span></td>
+                                <td><span class="badge badge-gray">{{ $user->roleLabel() }}</span></td>
                                 <td>{{ $user->tenant?->name ?? '—' }}</td>
                             </tr>
                         @endforeach

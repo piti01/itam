@@ -232,6 +232,17 @@
     </div>
 </section>
 
+<section id="keyboard">
+    <h2>Using the keyboard</h2>
+    <p>Everything also works without a mouse:</p>
+    <ul>
+        <li><strong>Tab</strong> moves to the next element, with <strong>Shift</strong> back. The first press offers “Skip to content”.</li>
+        <li><strong>Enter</strong> opens an entry or activates a button.</li>
+        <li><strong>Arrow keys</strong> select in lists and suggestions, <strong>Escape</strong> closes them.</li>
+        <li>After choosing a filter with the keyboard, confirm it with <strong>Filter</strong> or <strong>Search</strong>.</li>
+    </ul>
+</section>
+
 <section id="help">
     <h2>Still have questions?</h2>
     <p>

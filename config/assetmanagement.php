@@ -179,16 +179,16 @@ return [
     */
     'virtual_asset_types' => [
         'software' => [
-            'badge'  => 'badge-info',
+            'badge'  => 'badge-gray',
             'fields' => ['publisher', 'version', 'product_key', 'license_type', 'seats'],
         ],
         'cloud' => [
-            'badge'  => 'badge-green',
+            'badge'  => 'badge-gray',
             'fields' => ['provider', 'account_ref', 'recurring_cost', 'billing_cycle'],
         ],
         // Cloud-Instanz bzw. virtuelle Maschine (AWS EC2, Azure VM, Proxmox …).
         'instance' => [
-            'badge'  => 'badge-warn',
+            'badge'  => 'badge-gray',
             'fields' => ['provider', 'host_ref', 'hostname', 'ip_address', 'os',
                          'vcpu', 'ram_gb', 'disk_gb', 'account_ref',
                          'recurring_cost', 'billing_cycle'],

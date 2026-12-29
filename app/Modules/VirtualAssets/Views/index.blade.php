@@ -10,27 +10,27 @@
 
 @section('content')
     <form method="GET" action="{{ route('virtual-assets.index') }}" class="toolbar">
-        <input type="search" name="q" value="{{ $filters['q'] ?? '' }}" class="search"
+        <input type="search" name="q" aria-label="{{ __('common.search') }}" value="{{ $filters['q'] ?? '' }}" class="search"
                placeholder="{{ __('virtual.search_placeholder') }}">
-        <select name="type" data-autosubmit>
+        <select name="type" aria-label="{{ __('virtual.type') }}" data-autosubmit>
             <option value="">{{ __('virtual.all_types') }}</option>
             @foreach ($types as $key => $cfg)
                 <option value="{{ $key }}" @selected(($filters['type'] ?? '') === $key)>{{ __('virtual.type_'.$key) }}</option>
             @endforeach
         </select>
-        <select name="status" data-autosubmit>
+        <select name="status" aria-label="{{ __('common.status') }}" data-autosubmit>
             <option value="">{{ __('virtual.all_statuses') }}</option>
             @foreach ($statuses as $key => $cfg)
                 <option value="{{ $key }}" @selected(($filters['status'] ?? '') === $key)>{{ __('status.'.$key) }}</option>
             @endforeach
         </select>
-        <select name="category" data-autosubmit>
+        <select name="category" aria-label="{{ __('common.category') }}" data-autosubmit>
             <option value="">{{ __('asset.all_categories') }}</option>
             @foreach ($categories as $cat)
                 <option value="{{ $cat->id }}" @selected((string)($filters['category'] ?? '') === (string)$cat->id)>{{ $cat->name }}</option>
             @endforeach
         </select>
-        <select name="support" data-autosubmit>
+        <select name="support" aria-label="{{ __('asset.support') }}" data-autosubmit>
             <option value="">{{ __('asset.support_all') }}</option>
             <option value="expiring" @selected(($filters['support'] ?? '') === 'expiring')>{{ __('virtual.support_expiring') }}</option>
         </select>
@@ -56,7 +56,7 @@
                                 @if(auth()->user()->isAdmin())<th>{{ __('common.tenant') }}</th>@endif
                                 <th>{{ __('virtual.expiry') }}</th>
                                 <th>{{ __('common.status') }}</th>
-                                <th></th>
+                                <th><span class="visually-hidden">{{ __('common.actions') }}</span></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -64,7 +64,7 @@
                                 <tr data-href="{{ route('virtual-assets.show', $asset) }}" style="cursor:pointer">
                                     <td class="asset-tag">{{ $asset->asset_tag }}</td>
                                     <td>
-                                        <strong style="font-weight:500">{{ $asset->name }}</strong>
+                                        <a class="row-title fw-500" href="{{ route('virtual-assets.show', $asset) }}">{{ $asset->name }}</a>
                                         @if($asset->publisher || $asset->provider || $asset->version)
                                             <div class="muted" style="font-size:.8rem">{{ trim(($asset->publisher ?: $asset->provider).' '.$asset->version) }}</div>
                                         @endif

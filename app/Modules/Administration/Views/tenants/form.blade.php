@@ -54,7 +54,7 @@
                         <input type="text" name="phone" id="phone" value="{{ old('phone', $tenant->phone) }}" maxlength="60">
                     </div>
                     <div class="field">
-                        <label>{{ __('common.status') }}</label>
+                        <span class="field-label">{{ __('common.status') }}</span>
                         <label style="display:flex;align-items:center;gap:.5rem;font-weight:400">
                             <input type="checkbox" name="is_active" value="1" style="width:auto" @checked(old('is_active', $tenant->is_active ?? true))> {{ __('common.active') }}
                         </label>
@@ -86,10 +86,10 @@
                         <textarea name="notes" id="notes" maxlength="5000">{{ old('notes', $tenant->notes) }}</textarea>
                     </div>
                 </div>
-                <div class="btn-row mt">
-                    <button class="btn btn-primary">{{ __('common.save') }}</button>
-                    <a href="{{ $editing ? route('tenants.show', $tenant) : route('tenants.index') }}" class="btn btn-ghost">{{ __('common.cancel') }}</a>
-                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary">{{ __('common.save') }}</button>
+                <a href="{{ $editing ? route('tenants.show', $tenant) : route('tenants.index') }}" class="btn btn-ghost">{{ __('common.cancel') }}</a>
             </div>
         </div>
     </form>

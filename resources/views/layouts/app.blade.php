@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
-    <title>@yield('title', 'Übersicht') · {{ config('app.name') }}</title>
+    <title>@yield('title', __('dashboard.title')) · {{ config('app.name') }}</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}" @integrity('css/app.css')>
 </head>
 <body>
+<a href="#inhalt" class="skip-link">{{ __('common.skip_to_content') }}</a>
 <div class="app" id="app">
     <div class="scrim" data-nav-close></div>
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="seitenmenue">
         <div class="brand">
             <div class="name">{{ config('assetmanagement.app_title') }}</div>
             @if (auth()->user()->tenant?->logoUrl())
@@ -22,8 +23,8 @@
             @endif
         </div>
 
-        <nav class="nav">
-            <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+        <nav class="nav" aria-label="{{ __('common.main_menu') }}">
+            <a href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) class="active" aria-current="page" @endif>
                 {{ __('nav.overview') }}
             </a>
 
@@ -33,7 +34,7 @@
         <div class="sidebar-footer">
             <div class="user">{{ auth()->user()->name }}</div>
             <div>{{ auth()->user()->roleLabel() }}@if(auth()->user()->tenant) · {{ auth()->user()->tenant->name }}@endif</div>
-            <form method="POST" action="{{ route('logout') }}" class="mt">
+            <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <a href="{{ route('settings.edit') }}" class="btn btn-ghost btn-sm btn-sidebar">{{ __('common.settings') }}</a>
                 <button type="submit" class="btn btn-ghost btn-sm btn-sidebar">{{ __('common.logout') }}</button>
@@ -50,13 +51,16 @@
 
     <div class="main">
         <header class="topbar">
-            <button class="menu-toggle" type="button" data-nav-toggle aria-label="Menü">≡</button>
-            <div class="page-title">@yield('title', 'Übersicht')</div>
+            <button class="menu-toggle" type="button" data-nav-toggle
+                    aria-label="{{ __('common.menu') }}" aria-expanded="false" aria-controls="seitenmenue">≡</button>
+            <h1 class="page-title">@yield('title', __('dashboard.title'))</h1>
             <div class="spacer"></div>
-            @yield('actions')
+            @hasSection('actions')
+                <div class="actions">@yield('actions')</div>
+            @endif
         </header>
 
-        <main class="content">
+        <main class="content" id="inhalt" tabindex="-1">
             @include('partials.flash')
             @yield('content')
         </main>

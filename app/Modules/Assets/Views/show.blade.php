@@ -6,14 +6,18 @@
     @can('update', $asset)
         <a href="{{ route('assets.edit', $asset) }}" class="btn btn-primary">{{ __('common.edit') }}</a>
     @endcan
+    @if (auth()->user()->can('create', App\Models\Asset::class) || auth()->user()->can('print-labels'))
+    <div class="btn-group">
     @can('create', App\Models\Asset::class)
         <a href="{{ route('assets.create', ['from' => $asset->public_id]) }}" class="btn btn-secondary">{{ __('asset.duplicate') }}</a>
     @endcan
     @can('print-labels')
         <a href="{{ route('labels.single', $asset) }}" class="btn btn-secondary">{{ __('label.index_title') }}</a>
     @endcan
+    </div>
+    @endif
     @can('delete', $asset)
-        <form method="POST" action="{{ route('assets.destroy', $asset) }}" style="display:inline"
+        <form method="POST" action="{{ route('assets.destroy', $asset) }}" class="actions-apart"
               data-confirm="{{ __('asset.delete_confirm', ['name' => $asset->name]) }}">
             @csrf @method('DELETE')
             <button type="submit" class="btn btn-danger">{{ __('common.delete') }}</button>
@@ -108,7 +112,7 @@
                         <form method="POST" action="{{ route('assets.notes', $asset) }}">
                             @csrf @method('PUT')
                             <div class="field">
-                                <textarea name="notes" rows="10" maxlength="5000"
+                                <textarea name="notes" aria-label="{{ __('common.notes') }}" rows="10" maxlength="5000"
                                           placeholder="{{ __('asset.notes_placeholder') }}">{{ old('notes', $asset->notes) }}</textarea>
                             </div>
                             <div class="btn-row mt"><button class="btn btn-secondary btn-sm">{{ __('asset.notes_save') }}</button></div>
@@ -133,32 +137,31 @@
         </div>
         <div class="card-body">
             @can('create', App\Models\SupportEvent::class)
-                <form method="POST" action="{{ route('support-events.store', $asset) }}" class="mb"
-                      style="background:#fafbfc;border:1px solid var(--line);border-radius:var(--radius);padding:1rem">
+                <form method="POST" action="{{ route('support-events.store', $asset) }}" class="inset mb">
                     @csrf
                     <div class="form-grid">
                         <div class="field">
-                            <label>{{ __('common.date') }} <span class="req">*</span></label>
-                            <input type="date" name="occurred_on" value="{{ old('occurred_on', now()->format('Y-m-d')) }}" required>
+                            <label for="event-occurred_on-new">{{ __('common.date') }} <span class="req">*</span></label>
+                            <input type="date" name="occurred_on" id="event-occurred_on-new" value="{{ old('occurred_on', now()->format('Y-m-d')) }}" required>
                         </div>
                         <div class="field">
-                            <label>{{ __('support.type') }} <span class="req">*</span></label>
-                            <select name="type" required>
+                            <label for="event-type-new">{{ __('support.type') }} <span class="req">*</span></label>
+                            <select name="type" id="event-type-new" required>
                                 @foreach ($supportTypes as $type)
                                     <option value="{{ $type }}" @selected(old('type') === $type)>{{ __('status.event_'.$type) }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="field full">
-                            <label>{{ __('support.title') }}</label>
-                            <input type="text" name="title" value="{{ old('title') }}" maxlength="180" placeholder="{{ __('support.title_placeholder') }}">
+                            <label for="event-title-new">{{ __('support.title') }}</label>
+                            <input type="text" name="title" id="event-title-new" value="{{ old('title') }}" maxlength="180" placeholder="{{ __('support.title_placeholder') }}">
                         </div>
                         <div class="field full">
-                            <label>{{ __('support.description') }}</label>
-                            <textarea name="description" maxlength="5000">{{ old('description') }}</textarea>
+                            <label for="event-description-new">{{ __('support.description') }}</label>
+                            <textarea name="description" id="event-description-new" maxlength="5000">{{ old('description') }}</textarea>
                         </div>
                     </div>
-                    <div class="btn-row mt"><button class="btn btn-primary btn-sm">{{ __('support.add') }}</button></div>
+                    <div class="btn-row mt"><button class="btn btn-secondary btn-sm">{{ __('support.add') }}</button></div>
                 </form>
             @endcan
 
@@ -186,24 +189,24 @@
                                         @csrf @method('PUT')
                                         <div class="form-grid">
                                             <div class="field">
-                                                <label>{{ __('common.date') }} <span class="req">*</span></label>
-                                                <input type="date" name="occurred_on" value="{{ $event->occurred_on->format('Y-m-d') }}" required>
+                                                <label for="event-occurred_on-{{ $event->id }}">{{ __('common.date') }} <span class="req">*</span></label>
+                                                <input type="date" name="occurred_on" id="event-occurred_on-{{ $event->id }}" value="{{ $event->occurred_on->format('Y-m-d') }}" required>
                                             </div>
                                             <div class="field">
-                                                <label>{{ __('support.type') }} <span class="req">*</span></label>
-                                                <select name="type" required>
+                                                <label for="event-type-{{ $event->id }}">{{ __('support.type') }} <span class="req">*</span></label>
+                                                <select name="type" id="event-type-{{ $event->id }}" required>
                                                     @foreach ($supportTypes as $type)
                                                         <option value="{{ $type }}" @selected($event->type === $type)>{{ __('status.event_'.$type) }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
                                             <div class="field full">
-                                                <label>{{ __('support.title') }}</label>
-                                                <input type="text" name="title" value="{{ $event->title }}" maxlength="180">
+                                                <label for="event-title-{{ $event->id }}">{{ __('support.title') }}</label>
+                                                <input type="text" name="title" id="event-title-{{ $event->id }}" value="{{ $event->title }}" maxlength="180">
                                             </div>
                                             <div class="field full">
-                                                <label>{{ __('support.description') }}</label>
-                                                <textarea name="description" maxlength="5000">{{ $event->description }}</textarea>
+                                                <label for="event-description-{{ $event->id }}">{{ __('support.description') }}</label>
+                                                <textarea name="description" id="event-description-{{ $event->id }}" maxlength="5000">{{ $event->description }}</textarea>
                                             </div>
                                         </div>
                                         <div class="btn-row mt">

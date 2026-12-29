@@ -9,13 +9,13 @@
         @if ($editing) @method('PUT') @endif
 
         <div class="card">
-            <div class="card-header"><h2>{{ $editing ? __('virtual.edit') : __('virtual.create') }}</h2></div>
-            <div class="card-body">
+            <div class="form-section" role="group" aria-labelledby="teil-basis">
+                <h2 id="teil-basis">{{ __('common.section_basics') }}</h2>
                 <div class="form-grid">
                     <div class="field">
                         <label for="tenant_id">{{ __('asset.tenant_field') }} <span class="req">*</span></label>
                         @if ($editing)
-                            <input type="text" value="{{ $asset->tenant?->name }}" disabled>
+                            <input type="text" id="tenant_id" value="{{ $asset->tenant?->name }}" disabled>
                             <span class="hint">{{ __('asset.tenant_locked') }}</span>
                         @else
                             <select name="tenant_id" id="tenant_id" required
@@ -52,7 +52,7 @@
                         <input type="text" name="name" id="name" value="{{ old('name', $asset->name) }}" required maxlength="255"
                                autocomplete="off" placeholder="{{ __('virtual.name_placeholder') }}"
                                class="{{ $errors->has('name') ? 'is-invalid' : '' }}">
-                        <div class="suggest-box" id="name-suggest" data-url="{{ route('templates.suggest') }}"
+                        <div class="suggest-box" id="name-suggest" role="listbox" aria-label="{{ __('common.suggestions') }}" data-url="{{ route('templates.suggest') }}"
                              data-kind="virtual" data-tenant="{{ $editing ? $asset->tenant_id : '' }}"></div>
                         <span class="hint">{{ __('virtual.suggest_hint') }}</span>
                         @error('name')<span class="error">{{ $message }}</span>@enderror
@@ -80,8 +80,12 @@
                         </select>
                         @error('category_id')<span class="error">{{ $message }}</span>@enderror
                     </div>
+                </div>
+            </div>
 
-                    {{-- Typ-abhängige Felder: Software --}}
+            <div class="form-section" role="group" aria-labelledby="teil-produkt">
+                <h2 id="teil-produkt">{{ __('virtual.section_product') }}</h2>
+                <div class="form-grid">
                     <div class="field type-field" data-types="{{ $fieldTypes['publisher'] ?? '' }}">
                         <label for="publisher">{{ __('virtual.publisher') }}</label>
                         <input type="text" name="publisher" id="publisher" value="{{ old('publisher', $asset->publisher) }}" maxlength="255">
@@ -175,12 +179,12 @@
                         <label for="disk_gb">{{ __('virtual.disk_gb') }}</label>
                         <input type="number" min="0" step="1" name="disk_gb" id="disk_gb" value="{{ old('disk_gb', $asset->disk_gb) }}">
                     </div>
+                </div>
+            </div>
 
-                    {{-- Für alle Typen --}}
-                    <div class="field">
-                        <label for="assigned_to">{{ __('virtual.assigned_to') }}</label>
-                        <input type="text" name="assigned_to" id="assigned_to" value="{{ old('assigned_to', $asset->assigned_to) }}" maxlength="255">
-                    </div>
+            <div class="form-section" role="group" aria-labelledby="teil-kauf">
+                <h2 id="teil-kauf">{{ __('virtual.section_purchase') }}</h2>
+                <div class="form-grid">
                     <div class="field">
                         <label for="purchase_price">{{ __('virtual.price') }}</label>
                         <input type="number" step="0.01" min="0" name="purchase_price" id="purchase_price"
@@ -197,8 +201,16 @@
                                value="{{ old('expires_on', $asset->expires_on?->format('Y-m-d')) }}">
                         <span class="hint">{{ __('virtual.expiry_hint') }}</span>
                     </div>
+                </div>
+            </div>
 
-                    {{-- Verknüpfung mit Hardware-Geräten --}}
+            <div class="form-section" role="group" aria-labelledby="teil-zuordnung">
+                <h2 id="teil-zuordnung">{{ __('common.section_assignment') }}</h2>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="assigned_to">{{ __('virtual.assigned_to') }}</label>
+                        <input type="text" name="assigned_to" id="assigned_to" value="{{ old('assigned_to', $asset->assigned_to) }}" maxlength="255">
+                    </div>
                     <div class="field full">
                         <label for="asset_ids">{{ __('virtual.linked_hardware') }}</label>
                         <select name="asset_ids[]" id="asset_ids" multiple size="6"
@@ -211,22 +223,24 @@
                             @endforeach
                         </select>
                         <span class="hint">{{ __('virtual.linked_hardware_hint') }}</span>
-                        <span class="error" id="seats-warning" style="display:none"></span>
+                        <span class="error" id="seats-warning" role="status" style="display:none"></span>
                         @error('asset_ids')<span class="error">{{ $message }}</span>@enderror
                         @error('asset_ids.*')<span class="error">{{ $message }}</span>@enderror
                     </div>
+                </div>
+            </div>
 
+            <div class="form-section" role="group" aria-labelledby="teil-notizen">
+                <h2 id="teil-notizen">{{ __('common.notes') }}</h2>
+                <div class="form-grid">
                     <div class="field full">
-                        <label for="notes">{{ __('common.notes') }}</label>
-                        <textarea name="notes" id="notes" maxlength="5000">{{ old('notes', $asset->notes) }}</textarea>
+                        <textarea name="notes" id="notes" aria-labelledby="teil-notizen" maxlength="5000">{{ old('notes', $asset->notes) }}</textarea>
                     </div>
                 </div>
             </div>
-            <div class="card-body" style="border-top:1px solid var(--line)">
-                <div class="btn-row">
-                    <button type="submit" class="btn btn-primary">{{ $editing ? __('common.save') : __('virtual.create') }}</button>
-                    <a href="{{ $editing ? route('virtual-assets.show', $asset) : route('virtual-assets.index') }}" class="btn btn-ghost">{{ __('common.cancel') }}</a>
-                </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{ $editing ? __('common.save') : __('virtual.create') }}</button>
+                <a href="{{ $editing ? route('virtual-assets.show', $asset) : route('virtual-assets.index') }}" class="btn btn-ghost">{{ __('common.cancel') }}</a>
             </div>
         </div>
     </form>

@@ -30,12 +30,12 @@
                             @foreach ($warrantyTypes as $warrantyType)
                                 @php($canEdit = auth()->user()->can('update', $warrantyType))
                                 <tr @if ($canEdit) data-href="{{ route('warranty-types.edit', $warrantyType) }}" class="row-link" @endif>
-                                    <td>{{ $warrantyType->name }}</td>
+                                    <td>@if ($canEdit)<a class="row-title" href="{{ route('warranty-types.edit', $warrantyType) }}">{{ $warrantyType->name }}</a>@else{{ $warrantyType->name }}@endif</td>
                                     <td class="muted">{{ $warrantyType->description ?: '—' }}</td>
                                     <td class="num">{{ $warrantyType->validity_months ? $warrantyType->validity_months.' '.__('catalog.months') : '—' }}</td>
                                     <td>
                                         @if ($warrantyType->isGlobal())
-                                            <span class="badge badge-info">{{ __('common.global') }}</span>
+                                            <span class="badge badge-gray">{{ __('common.global') }}</span>
                                         @else
                                             {{ $warrantyType->tenant?->name ?? '—' }}
                                         @endif

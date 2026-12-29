@@ -23,6 +23,20 @@ return [
     'back' => 'Back',
     'logout' => 'Sign out',
     'settings' => 'Settings',
+    'actions' => 'Actions',
+
+    // Keyboard and screen reader use
+    'skip_to_content' => 'Skip to content',
+    'main_menu' => 'Main menu',
+    'menu' => 'Menu',
+    'suggestions' => 'Suggestions',
+    'pages' => 'Pages',
+    'page_previous' => 'Previous page',
+    'page_next' => 'Next page',
+
+    // Form sections
+    'section_basics' => 'Basics',
+    'section_assignment' => 'Assignment',
 
     // Recurring fields
     'name' => 'Name',

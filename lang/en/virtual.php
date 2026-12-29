@@ -8,6 +8,10 @@
 
 return [
 
+    // Form sections
+    'section_product' => 'Product details',
+    'section_purchase' => 'Purchase and expiry',
+
     // List & header
     'index_title' => 'Virtual assets',
     'new' => 'Add virtual asset',

@@ -23,10 +23,10 @@
                         <input type="text" name="address" id="address" value="{{ old('address', $location->address) }}" maxlength="255">
                     </div>
                 </div>
-                <div class="btn-row mt">
-                    <button class="btn btn-primary">{{ __('common.save') }}</button>
-                    <a href="{{ route('locations.index') }}" class="btn btn-ghost">{{ __('common.cancel') }}</a>
-                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary">{{ __('common.save') }}</button>
+                <a href="{{ route('locations.index') }}" class="btn btn-ghost">{{ __('common.cancel') }}</a>
             </div>
         </div>
     </form>

@@ -282,11 +282,11 @@
             var overlay = document.createElement('div');
             overlay.className = 'pk-modal-overlay';
             overlay.innerHTML =
-                '<div class="pk-modal" role="dialog" aria-modal="true">' +
-                '  <h3 class="pk-modal-title"></h3>' +
-                '  <p class="pk-modal-text muted"></p>' +
-                '  <input type="password" class="pk-modal-input" autocomplete="current-password">' +
-                '  <p class="pk-modal-error error" style="display:none"></p>' +
+                '<div class="pk-modal" role="dialog" aria-modal="true" aria-labelledby="pk-modal-title" aria-describedby="pk-modal-text">' +
+                '  <h2 class="pk-modal-title" id="pk-modal-title"></h2>' +
+                '  <p class="pk-modal-text muted" id="pk-modal-text"></p>' +
+                '  <input type="password" class="pk-modal-input" aria-labelledby="pk-modal-title" aria-describedby="pk-modal-error" autocomplete="current-password">' +
+                '  <p class="pk-modal-error error" id="pk-modal-error" role="alert" style="display:none"></p>' +
                 '  <div class="pk-modal-actions">' +
                 '    <button type="button" class="btn btn-ghost pk-modal-cancel"></button>' +
                 '    <button type="button" class="btn btn-primary pk-modal-ok"></button>' +
@@ -303,14 +303,24 @@
             var okBtn = overlay.querySelector('.pk-modal-ok');
             var cancelBtn = overlay.querySelector('.pk-modal-cancel');
 
+            var opener = document.activeElement;
+
             function close(value) {
                 document.removeEventListener('keydown', onKey);
                 overlay.remove();
+                if (opener) opener.focus();
                 resolve(value);
             }
             function onKey(e) {
                 if (e.key === 'Escape') close(null);
+                else if (e.key === 'Tab') trapFocus(e);
                 else if (e.key === 'Enter' && document.activeElement === input) { e.preventDefault(); submit(); }
+            }
+            // Die Tabulatortaste bleibt im Dialog, solange er offen ist.
+            function trapFocus(e) {
+                var first = input, last = okBtn;
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
             }
             function submit() {
                 var v = input.value;

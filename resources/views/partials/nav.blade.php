@@ -14,15 +14,17 @@
     }))
 
     @if ($visibleItems->isNotEmpty())
+        <div @if (! empty($group['group'])) role="group" aria-label="{{ $group['group'] }}" @endif>
         @if (! empty($group['group']))
-            <div class="nav-group">{{ $group['group'] }}</div>
+            <div class="nav-group" aria-hidden="true">{{ $group['group'] }}</div>
         @endif
 
         @foreach ($visibleItems as $item)
             <a href="{{ route($item['route']) }}"
-               class="{{ request()->routeIs($item['match'] ?? $item['route']) ? 'active' : '' }}">
+               @if (request()->routeIs($item['match'] ?? $item['route'])) class="active" aria-current="page" @endif>
                 {{ $item['label'] }}
             </a>
         @endforeach
+        </div>
     @endif
 @endforeach

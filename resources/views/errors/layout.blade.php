@@ -16,14 +16,14 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body style="background:var(--bg)">
-    <div style="max-width:32rem;margin:0 auto;padding:4rem 1.25rem">
+    <main style="max-width:32rem;margin:0 auto;padding:4rem 1.25rem">
         <div class="card">
             <div class="card-body" style="text-align:center">
-                <p style="font-size:2.5rem;font-weight:700;margin:0 0 .25rem">@yield('code')</p>
+                <h1 style="font-size:2.5rem;font-weight:700;margin:0 0 .25rem">@yield('code')</h1>
                 <p style="margin:0 0 1.5rem">@yield('message')</p>
                 <a href="{{ url('/') }}" class="btn btn-primary">{{ __('errors.home') }}</a>
             </div>
         </div>
-    </div>
+    </main>
 </body>
 </html>

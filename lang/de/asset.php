@@ -1,6 +1,14 @@
 <?php
 
 return [
+
+    // Beschriftung der Filter für Screenreader
+    'age' => 'Alter',
+    'support' => 'Support',
+
+    // Abschnitte im Formular
+    'section_product' => 'Hersteller und Seriennummer',
+    'section_purchase' => 'Kauf und Garantie',
     'index_title' => 'Geräte',
     'new' => 'Neues Gerät',
     'edit' => 'Gerät bearbeiten',

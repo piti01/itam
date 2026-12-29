@@ -17,6 +17,24 @@
     if (!input || !box) return;
 
     var timer = null;
+    var active = -1;
+
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-controls', box.id);
+    input.setAttribute('aria-expanded', 'false');
+
+    function mark(index) {
+        var rows = Array.from(box.children);
+        active = rows.length ? (index + rows.length) % rows.length : -1;
+        rows.forEach(function (el, i) {
+            el.classList.toggle('active', i === active);
+            el.setAttribute('aria-selected', String(i === active));
+        });
+        if (active < 0) { input.removeAttribute('aria-activedescendant'); return; }
+        input.setAttribute('aria-activedescendant', rows[active].id);
+        rows[active].scrollIntoView({ block: 'nearest' });
+    }
 
     function currentTenant() {
         var select = document.getElementById('tenant_id');
@@ -26,6 +44,9 @@
     function close() {
         box.classList.remove('open');
         box.replaceChildren();
+        active = -1;
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
     }
 
     function apply(item) {
@@ -39,9 +60,12 @@
         close();
     }
 
-    function row(item) {
+    function row(item, i) {
         var el = document.createElement('div');
         el.className = 'item';
+        el.id = box.id + '-' + i;
+        el.setAttribute('role', 'option');
+        el.setAttribute('aria-selected', 'false');
 
         var name = document.createElement('strong');
         name.textContent = item.name;
@@ -57,6 +81,7 @@
 
         // mousedown statt click: Das Feld verliert sonst vorher den Fokus und schließt die Liste.
         el.addEventListener('mousedown', function (e) { e.preventDefault(); apply(item); });
+        el.apply = function () { apply(item); };
         return el;
     }
 
@@ -65,6 +90,7 @@
         if (!items.length) return;
         box.append.apply(box, items.map(row));
         box.classList.add('open');
+        input.setAttribute('aria-expanded', 'true');
     }
 
     input.addEventListener('input', function () {
@@ -81,6 +107,14 @@
                 .then(render)
                 .catch(close);
         }, 180);
+    });
+    input.addEventListener('keydown', function (e) {
+        if (!box.children.length) return;
+
+        if (e.key === 'ArrowDown') { e.preventDefault(); mark(active + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); mark(active < 0 ? -1 : active - 1); }
+        else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); box.children[active].apply(); }
+        else if (e.key === 'Escape') { close(); }
     });
     input.addEventListener('blur', function () { setTimeout(close, 150); });
 })();

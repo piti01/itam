@@ -8,14 +8,15 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body style="background:#fff">
-    <div class="print-page">
+    <main class="print-page">
+        <h1 class="visually-hidden no-print">@yield('title', __('label.index_title'))</h1>
         <div class="no-print" style="display:flex;gap:.6rem;align-items:center;margin-bottom:1rem">
             <button type="button" data-print class="btn btn-primary">{{ __('common.print') }}</button>
             <button type="button" data-history-back class="btn btn-ghost">{{ __('common.back') }}</button>
             <span class="muted">{{ __('label.print_tip') }}</span>
         </div>
         @yield('content')
-    </div>
+    </main>
     <script src="{{ asset('js/app.js') }}" defer @integrity('js/app.js')></script>
 </body>
 </html>

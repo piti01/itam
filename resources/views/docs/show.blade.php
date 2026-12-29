@@ -17,12 +17,12 @@
                        placeholder="{{ __('docs.search_placeholder') }}"
                        autocomplete="off" spellcheck="false"
                        aria-label="{{ __('docs.search_label') }}">
-                <p class="docs-search-count" data-docs-count hidden></p>
+                <p class="docs-search-count" data-docs-count role="status" hidden></p>
             </form>
 
             <div class="docs-toc-head">{{ __('docs.contents') }}</div>
             <nav class="docs-toc" aria-label="{{ __('docs.contents') }}" data-docs-toc></nav>
-            <p class="docs-noresult" data-docs-noresult hidden>{{ __('docs.no_results') }}</p>
+            <p class="docs-noresult" data-docs-noresult role="status" hidden>{{ __('docs.no_results') }}</p>
         </aside>
 
         <article class="docs-body" data-docs-body>

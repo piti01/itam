@@ -7,7 +7,7 @@
         <a href="{{ route('virtual-assets.edit', $asset) }}" class="btn btn-primary">{{ __('common.edit') }}</a>
     @endcan
     @can('delete', $asset)
-        <form method="POST" action="{{ route('virtual-assets.destroy', $asset) }}" style="display:inline"
+        <form method="POST" action="{{ route('virtual-assets.destroy', $asset) }}" class="actions-apart"
               data-confirm="{{ __('virtual.delete_confirm', ['name' => $asset->name]) }}">
             @csrf @method('DELETE')
             <button type="submit" class="btn btn-danger">{{ __('common.delete') }}</button>
@@ -46,11 +46,11 @@
                                 @if($asset->hasProductKey())
                                     @if($asset->productKeyReadableBy(auth()->user()))
                                         <span class="pk-reveal" data-pk-reveal data-cipher="{{ $asset->product_key_cipher }}">
-                                            <code class="pk-mask asset-tag">••••••••••••</code>
+                                            <code class="pk-mask asset-tag" aria-live="polite">••••••••••••</code>
                                             <button type="button" class="btn btn-ghost btn-sm pk-reveal-btn">{{ __('crypto.reveal') }}</button>
                                         </span>
                                     @else
-                                        <span class="muted" title="{{ __('crypto.owner_only_hint') }}">🔒 {{ __('crypto.owner_only', ['name' => $asset->productKeyOwner?->name ?? '—']) }}</span>
+                                        <span class="muted" title="{{ __('crypto.owner_only_hint') }}"><span aria-hidden="true">🔒</span> {{ __('crypto.owner_only', ['name' => $asset->productKeyOwner?->name ?? '—']) }}</span>
                                     @endif
                                 @else
                                     —

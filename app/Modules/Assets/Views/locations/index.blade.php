@@ -19,11 +19,11 @@
                             @foreach ($locations as $location)
                                 @php($canEdit = auth()->user()->can('update', $location))
                                 <tr @if ($canEdit) data-href="{{ route('locations.edit', $location) }}" class="row-link" @endif>
-                                    <td>{{ $location->name }}</td>
+                                    <td>@if ($canEdit)<a class="row-title" href="{{ route('locations.edit', $location) }}">{{ $location->name }}</a>@else{{ $location->name }}@endif</td>
                                     <td class="muted">{{ $location->address ?: '—' }}</td>
                                     <td>
                                         @if ($location->isGlobal())
-                                            <span class="badge badge-info">{{ __('common.global') }}</span>
+                                            <span class="badge badge-gray">{{ __('common.global') }}</span>
                                         @else
                                             {{ $location->tenant?->name ?? '—' }}
                                         @endif
