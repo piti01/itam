@@ -27,6 +27,9 @@ return new class extends Migration
             $table->unsignedSmallInteger('label_dpi')->nullable();     // 203/300 dpi
             $table->string('label_format', 32)->nullable();            // Schlüssel aus label_formats
 
+            // Persönlicher Standard-Status neuer Geräte (NULL = Systemstandard aus config).
+            $table->string('default_asset_status', 32)->nullable();
+
             // Persönliche Anzeigesprache (NULL = automatisch, siehe SetLocale).
             $table->string('locale', 5)->nullable();
 

@@ -13,16 +13,10 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Auf früher/abweichend aufgesetzten Servern existiert die Tabelle bereits,
-        // ihre Migration wurde aber nie verbucht (Lücke im migrations-Verlauf).
-        // Idempotent überspringen, damit migrate den Stand nur nachträgt.
-        if (Schema::hasTable('asset_templates')) {
-            return;
-        }
-
         Schema::create('asset_templates', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            // NULL = global: für jeden Mandanten nutzbar (siehe GlobalOrTenantScope).
+            $table->foreignId('tenant_id')->nullable()->constrained('tenants')->cascadeOnDelete();
             $table->foreignId('category_id')->nullable()->constrained('categories')->nullOnDelete();
 
             $table->string('type', 20)->default('hardware')->index(); // hardware|software|cloud|instance|virtual

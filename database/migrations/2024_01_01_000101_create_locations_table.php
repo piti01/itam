@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('locations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            // NULL = global: für jeden Mandanten nutzbar (siehe GlobalOrTenantScope).
+            $table->foreignId('tenant_id')->nullable()->constrained('tenants')->cascadeOnDelete();
             $table->string('name', 160);
             $table->string('address', 255)->nullable();
             $table->timestamps();

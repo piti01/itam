@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            // NULL = global: für jeden Mandanten nutzbar (siehe GlobalOrTenantScope).
+            $table->foreignId('tenant_id')->nullable()->constrained('tenants')->cascadeOnDelete();
             $table->string('name', 120);
 
             // Sichtbarkeitsgruppe: gilt die Kategorie für Hardware, für virtuelle

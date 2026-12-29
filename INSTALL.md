@@ -751,22 +751,8 @@ jemand zwischendurch von Hand eingreift.
 
 ### Wenn sich `composer.json` geändert hat
 
-`composer install` installiert stur, was in der `composer.lock` steht. Wurden
-Abhängigkeiten hinzugefügt, entfernt oder auf eine neue Hauptversion gehoben,
-muss stattdessen aufgelöst werden:
-
-```bash
-sudo -u deploy composer update --no-dev --optimize-autoloader
-```
-
-Die dabei entstehende `composer.lock` gehört zurück ins Repository — sonst
-zieht die nächste Installation wieder abweichende Versionen:
-
-```bash
-# Von der Arbeitsumgebung aus
-scp root@assets.example.de:/var/www/assetmanagement/composer.lock ./
-git add composer.lock && git commit -m "composer.lock aktualisiert"
-```
+Auch dann genügt `composer install`: Die passende `composer.lock` kommt mit den Dateien. `composer update` gehört nicht
+auf den Produktivserver, es würde ungetestete Versionen einspielen.
 
 > **Ein Framework-Hauptversionssprung gehört nicht ungetestet auf den
 > Produktivserver.** Sobald echte Daten in der Anwendung stehen, das Update
