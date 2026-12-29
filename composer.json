@@ -3,7 +3,7 @@
     "type": "project",
     "description": "Schlankes, modulares IT-Assetmanagement mit QR-Etiketten (Laravel + MariaDB/Galera).",
     "keywords": ["assetmanagement", "inventory", "qr", "laravel", "mariadb"],
-    "license": "proprietary",
+    "license": "GPL-3.0-or-later",
     "require": {
         "php": "^8.3",
         "bacon/bacon-qr-code": "^3.1",
@@ -50,6 +50,9 @@
     },
     "config": {
         "optimize-autoloader": true,
+        "platform": {
+            "php": "8.3.0"
+        },
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {

@@ -1,11 +1,15 @@
 # IT-Assetmanagement
 
+[![CI](https://github.com/piti01/itam/actions/workflows/ci.yml/badge.svg)](https://github.com/piti01/itam/actions/workflows/ci.yml)
+
 Schlankes, modulares und sicheres IT-Assetmanagement auf Basis von **Laravel** und
 **MariaDB 12** (Galera-tauglich). Jedes Gerät erhält ein Etikett mit **QR-Code,
 Artikelbeschreibung, Firmenname und Inventar-Nummer**. Der QR-Code öffnet nach dem
 Login direkt die Detailseite des Geräts.
 
-* **Kunde** (read-only): sieht alle Geräte seines Mandanten samt aller Infos.
+* **Kunde**: sieht alle Geräte seines Mandanten samt aller Infos. Einzelrechte erlauben
+  zusätzlich, Etiketten zu drucken oder Geräte zu verwalten.
+* **Mandanten-Administrator**: verwaltet Geräte und Stammdaten des eigenen Mandanten.
 * **Administrator**: sieht **alles** über alle Mandanten und darf unbegrenzt
   anlegen, bearbeiten und löschen.
 
@@ -23,6 +27,7 @@ app/
 ├─ Policies/            Rechtevergabe (Admin = alles, Kunde = lesen)
 └─ Modules/             ← Funktionsbereiche als eigenständige Plugins
    ├─ Assets/           Geräte, Etiketten/QR, Kategorien, Standorte
+   ├─ VirtualAssets/    Software, Cloud, virtuelle Maschinen
    └─ Administration/   Mandanten, Benutzer
 ```
 
@@ -284,8 +289,39 @@ Die App ist Galera-tauglich vorbereitet:
 
 ---
 
-## Tests
+## Entwicklung
 
 ```bash
-php artisan test
+composer install     # mit dev-Paketen
+php artisan test     # SQLite im Speicher, braucht keine .env
 ```
+
+Die CI führt die Tests bei jedem Push auf `main` und jedem Pull Request aus, mit PHP 8.3 und
+8.4 und jeweils gegen SQLite und MariaDB. Dazu prüft sie die Abhängigkeiten auf
+bekannte Schwachstellen.
+
+Regeln für Änderungen am Code, auch für Coding-Agenten, stehen in [AGENTS.md](AGENTS.md).
+
+### Releases
+
+Versionen heißen nach dem Monat, weitere im selben Monat bekommen einen Buchstaben:
+`2026-12`, `2026-12a`, `2026-12b`.
+
+1. `.github/release.sh next` nennt die nächste Version.
+2. Im [CHANGELOG.md](CHANGELOG.md) unter `## Unveröffentlicht` die Überschrift `## <Version>`
+   einfügen, sodass die Einträge darunter stehen.
+3. Nach `main` pushen. Sind alle Tests grün, legt die CI Tag und GitHub-Release an.
+
+Ohne eingecheckte `composer.lock` verweigert die CI das Release.
+
+---
+
+## Sicherheitslücken melden
+
+Bitte nicht als öffentliches Issue, siehe [SECURITY.md](SECURITY.md).
+
+---
+
+## Lizenz
+
+[GNU General Public License v3.0](LICENSE) oder später (`GPL-3.0-or-later`). Ohne Gewährleistung.

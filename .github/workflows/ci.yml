@@ -1,0 +1,79 @@
+# Tests bei jedem Push auf main und jedem Pull Request. Steht auf main eine neue
+# Version im CHANGELOG.md, folgen nach grünen Tests Tag und GitHub-Release.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        php: ['8.3', '8.4']
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_DATABASE: testing
+          MARIADB_ROOT_PASSWORD: testing # nur für diese Wegwerf-Datenbank
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s
+          --health-retries 20
+    steps:
+      # Fremde Actions sind auf den Commit festgenagelt.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bcmath, gd, mbstring, pdo_mysql, pdo_sqlite, xml
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress
+      - name: Bekannte Schwachstellen
+        run: composer audit --abandoned=report
+      - name: Tests (SQLite)
+        run: php artisan test
+      - name: Tests (MariaDB)
+        env:
+          DB_CONNECTION: mariadb
+          DB_DATABASE: testing
+          DB_USERNAME: root
+          DB_PASSWORD: testing
+        run: php artisan test
+
+  release:
+    name: Release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # alle Tags, um die Version zu prüfen
+          persist-credentials: false
+      - name: Neue Version aus dem Changelog veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(.github/release.sh pending)
+          if [[ -z $version ]]; then
+            echo "Keine neue Version im Changelog"
+            exit 0
+          fi
+          .github/release.sh notes "$version" > "$RUNNER_TEMP/notes.md"
+          gh release create "$version" --target "$GITHUB_SHA" --title "$version" --notes-file "$RUNNER_TEMP/notes.md"

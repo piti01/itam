@@ -27,7 +27,7 @@ class AssetAccessTest extends TestCase
 
     public function test_login_screen_can_be_rendered(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Anmelden');
+        $this->withHeader('Accept-Language', 'de')->get('/login')->assertOk()->assertSee('Anmelden');
     }
 
     public function test_admin_can_create_asset(): void
