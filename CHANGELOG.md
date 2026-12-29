@@ -5,6 +5,11 @@ Buchstaben: `2026-12`, `2026-12a`, `2026-12b`.
 
 ## Unveröffentlicht
 
+**Für Betreiber**
+
+- Update-Anleitung korrigiert: Alte Caches werden vor `composer install` gelöscht und das Eigentum danach noch einmal
+  gesetzt. Sonst konnte nach dem Update jede Seite mit einem leeren Fehler 500 antworten.
+
 ## 2026-12b
 
 **Sicherheit – bitte aktualisieren**

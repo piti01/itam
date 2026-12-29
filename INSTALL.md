@@ -712,15 +712,23 @@ rsync -av --delete \
 ```bash
 cd /var/www/assetmanagement
 
-# 1) Eigentum zuerst – rsync legt die Dateien als root an, git mit der
+# 1) Eigentum zuerst, damit deploy überall schreiben kann – rsync legt die Dateien als root an, git mit der
 #    Gruppe des deploy-Benutzers. In beiden Fällen verliert www-data sonst
 #    den Lesezugriff auf alles Neue und die Seite antwortet mit 500.
 chown -R deploy:www-data .
 
-# 2) Abhängigkeiten
+# 2) Alte Caches verwerfen, und zwar VOR composer: Sie können auf Pakete
+#    verweisen, die es nicht mehr gibt. Dann bricht jeder Aufruf ab.
+rm -f  bootstrap/cache/*.php
+rm -rf storage/framework/views/*
+
+# 3) Abhängigkeiten. Erst weitermachen, wenn das ohne Fehler durchläuft.
 sudo -u deploy composer install --no-dev --optimize-autoloader
 
-# 3) Rechte und ACL vollständig setzen (composer hat vendor/ neu angelegt)
+# 4) Eigentum, Rechte und ACL vollständig setzen. Das chown ist hier noch einmal
+#    nötig: Neue Pakete gehören der Gruppe deploy, www-data könnte sie nach dem
+#    chmod nicht mehr lesen.
+chown -R deploy:www-data .
 find . -type d -exec chmod 750 {} \;
 find . -type f -exec chmod 640 {} \;
 chmod 750 artisan
@@ -728,18 +736,15 @@ chmod -R u+x vendor/bin 2>/dev/null
 setfacl -R  -m u:www-data:rwX -m u:deploy:rwX storage
 setfacl -dR -m u:www-data:rwX -m u:deploy:rwX storage
 
-# 4) Datenbank
+# 5) Datenbank
 sudo -u deploy php artisan migrate --force
 
-# 5) Alte Caches verwerfen und neu bauen
-rm -f  bootstrap/cache/*.php
-rm -rf storage/framework/views/*
-sudo -u deploy php artisan package:discover
+# 6) Caches neu bauen
 sudo -u deploy php artisan config:cache
 sudo -u deploy php artisan route:cache
 sudo -u deploy php artisan view:cache
 
-# 6) Bytecode-Cache verwerfen – Pflicht wegen opcache.validate_timestamps = 0
+# 7) Bytecode-Cache verwerfen – Pflicht wegen opcache.validate_timestamps = 0
 systemctl reload php8.4-fpm
 
 sudo -u deploy php artisan up
@@ -807,6 +812,21 @@ zeigt der Browser das alte Layout.
 fehlende Schreibrechte auf `storage/` oder ein fehlender `APP_KEY`. Tritt der
 Fehler direkt nach einem `git pull` auf, fehlt `www-data` der Lesezugriff auf
 die neuen Dateien — siehe Schritt 16.
+
+**Leerer 500 auf jeder Seite nach einem Update** — Die Anwendung bricht ab, bevor
+sie eine Fehlerseite zeigen kann. Meist fehlen Pakete oder ein alter Cache
+verweist auf entfernte. Als root:
+
+```bash
+cd /var/www/assetmanagement
+chown -R deploy:www-data .
+rm -f bootstrap/cache/*.php
+sudo -u deploy composer install --no-dev --optimize-autoloader
+```
+
+Danach die *Nacharbeiten auf dem Server* aus Schritt 16 ab Punkt 4 ausführen.
+Den genauen Grund nennt das Log von PHP-FPM oder nginx. `APP_DEBUG` bleibt aus:
+Es zeigt Besuchern interne Angaben.
 
 **„Permission denied" bei einem Artisan-Befehl** — Die Rechte aus Schritt 6
 stimmen nicht. Den Befehl **nicht** ersatzweise als `www-data` ausführen: Das
