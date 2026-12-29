@@ -5,6 +5,8 @@ Buchstaben: `2026-12`, `2026-12a`, `2026-12b`.
 
 ## Unveröffentlicht
 
+## 2026-12b
+
 **Sicherheit – bitte aktualisieren**
 
 - Der Seeder vergibt kein bekanntes Standardpasswort mehr. Ohne `ADMIN_PASSWORD` erzeugt er ein Zufallspasswort und zeigt
