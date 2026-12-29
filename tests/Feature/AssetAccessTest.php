@@ -4,26 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\Asset;
 use App\Models\Tenant;
-use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class AssetAccessTest extends TestCase
 {
     use RefreshDatabase;
-
-    protected function admin(): User
-    {
-        return User::factory()->admin()->create();
-    }
-
-    protected function customerFor(Tenant $tenant): User
-    {
-        return User::factory()->create([
-            'role' => User::ROLE_CUSTOMER,
-            'tenant_id' => $tenant->id,
-        ]);
-    }
 
     public function test_login_screen_can_be_rendered(): void
     {
@@ -83,5 +69,40 @@ class AssetAccessTest extends TestCase
             ->assertOk()
             ->assertSee('Eigenes Gerät')
             ->assertDontSee('Fremdes Gerät');
+    }
+
+    public function test_devices_are_always_created_for_the_own_tenant(): void
+    {
+        $tenant = Tenant::factory()->create();
+        $foreign = Tenant::factory()->create(['name' => 'Fremder Mandant']);
+
+        $this->actingAs($this->customerFor($tenant, 'may_manage_assets'));
+
+        $this->get(route('assets.create'))->assertOk()->assertSee($tenant->name)->assertDontSee('Fremder Mandant');
+        $this->post(route('assets.store'), ['tenant_id' => $foreign->id, 'name' => 'Notebook', 'status' => 'in_use'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('assets', ['name' => 'Notebook', 'tenant_id' => $tenant->id]);
+        $this->assertDatabaseMissing('assets', ['tenant_id' => $foreign->id]);
+    }
+
+    public function test_only_admins_delete_devices_and_only_of_their_own_tenant(): void
+    {
+        $tenant = Tenant::factory()->create();
+        $own = Asset::factory()->create(['tenant_id' => $tenant->id]);
+        $foreign = Asset::factory()->create(['tenant_id' => Tenant::factory()->create()->id]);
+
+        $this->actingAs($this->customerFor($tenant, 'may_manage_assets'))
+            ->delete(route('assets.destroy', $own))->assertForbidden();
+        $this->assertModelExists($own);
+
+        $this->actingAs($this->tenantAdminFor($tenant));
+        $this->delete(route('assets.destroy', $foreign))->assertNotFound();
+        $this->assertModelExists($foreign);
+        $this->delete(route('assets.destroy', $own))->assertRedirect(route('assets.index'));
+        $this->assertModelMissing($own);
+
+        $this->actingAs($this->admin())->delete(route('assets.destroy', $foreign))->assertRedirect(route('assets.index'));
+        $this->assertModelMissing($foreign);
     }
 }

@@ -103,7 +103,8 @@
     <p>
         Nicht alles ist zum Anfassen: Software, Lizenzen und Cloud-Zugänge verwalten
         Sie unter <strong>Virtuelle Assets</strong>. Sie können sie mit den zugehörigen
-        Geräten verknüpfen, damit klar ist, wo eine Lizenz eingesetzt wird.
+        Geräten verknüpfen, damit klar ist, wo eine Lizenz eingesetzt wird. Anlegen und
+        ändern darf sie, wer Geräte verwalten darf. Löschen können nur Administratoren.
     </p>
     <p>
         Zu einem virtuellen Asset können Sie einen <strong>Produkt-Key</strong>
@@ -131,7 +132,8 @@
         Ändern Sie Ihr Passwort <em>selbst</em> (bei bekanntem alten Passwort), bleiben
         die Keys erhalten – sie werden dabei automatisch im Browser auf das neue
         Passwort umgestellt. Warten Sie dafür, bis das Speichern abgeschlossen ist, und
-        verlassen Sie die Seite nicht vorzeitig.
+        verlassen Sie die Seite nicht vorzeitig. Auf allen anderen Geräten werden Sie
+        dabei abgemeldet.
     </p>
 </section>
 
@@ -207,7 +209,8 @@
         Ein <strong>Mandant</strong> ist eine abgegrenzte Organisation innerhalb des
         Programms – zum Beispiel ein Standort oder ein Kunde. Jeder Mandant sieht nur
         seine eigenen Geräte und Benutzer. Das Anlegen und Verwalten von Mandanten ist
-        System-Administratoren vorbehalten.
+        System-Administratoren vorbehalten. Ist ein Mandant nicht mehr aktiv, können
+        sich seine Benutzer nicht anmelden.
     </p>
 </section>
 

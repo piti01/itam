@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -81,6 +82,12 @@ class Tenant extends Model
         }
 
         return $slug;
+    }
+
+    /** Mandanten, die dieser Benutzer in Formularen wählen darf: Admins alle, sonst nur der eigene. */
+    public function scopeSelectableBy(Builder $query, User $user): Builder
+    {
+        return $user->isAdmin() ? $query : $query->whereKey($user->tenant_id);
     }
 
     /** Öffentliche URL des Mandantenlogos, sofern eines hinterlegt ist. */

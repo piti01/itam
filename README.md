@@ -8,8 +8,9 @@ Artikelbeschreibung, Firmenname und Inventar-Nummer**. Der QR-Code öffnet nach 
 Login direkt die Detailseite des Geräts.
 
 * **Kunde**: sieht alle Geräte seines Mandanten samt aller Infos. Einzelrechte erlauben
-  zusätzlich, Etiketten zu drucken oder Geräte zu verwalten.
-* **Mandanten-Administrator**: verwaltet Geräte und Stammdaten des eigenen Mandanten.
+  zusätzlich, Etiketten zu drucken oder Geräte und virtuelle Assets zu verwalten.
+* **Mandanten-Administrator**: verwaltet Geräte, virtuelle Assets und
+  Stammdaten des eigenen Mandanten.
 * **Administrator**: sieht **alles** über alle Mandanten und darf unbegrenzt
   anlegen, bearbeiten und löschen.
 

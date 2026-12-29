@@ -101,7 +101,8 @@
     <p>
         Not everything is physical: you manage software, licences and cloud access
         under <strong>Virtual assets</strong>. You can link them to the devices they
-        belong to, so it is clear where a licence is being used.
+        belong to, so it is clear where a licence is being used. Anyone who may
+        manage devices can create and change them. Only administrators can delete them.
     </p>
     <p>
         For a virtual asset you can store a <strong>product key</strong> (licence key).
@@ -125,6 +126,7 @@
         If you change your password <em>yourself</em> (knowing the old one), the keys
         are kept – they are automatically re-secured with the new password in your
         browser. Wait until saving has finished and do not leave the page early.
+        You will be signed out on all your other devices.
     </p>
 </section>
 
@@ -196,7 +198,8 @@
     <p>
         A <strong>client</strong> is a separate organisation within the program – for
         example a site or a customer. Each client only sees its own devices and users.
-        Creating and managing clients is reserved for system administrators.
+        Creating and managing clients is reserved for system administrators. If a client
+        is no longer active, its users cannot sign in.
     </p>
 </section>
 

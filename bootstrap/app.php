@@ -28,6 +28,10 @@ return Application::configure(basePath: dirname(__DIR__))
             SecurityHeaders::class,
         ]);
 
+        // Prüft bei jeder Anfrage den Passwort-Hash der Sitzung: Ein neues
+        // Passwort beendet damit alle anderen Sitzungen des Benutzers.
+        $middleware->authenticateSessions();
+
         // WICHTIG: Der Mandanten-Kontext muss NACH StartSession (Benutzer
         // bekannt) und VOR SubstituteBindings (Route-Model-Binding nutzt den
         // globalen TenantScope) laufen. Daher fest in die Prioritätsliste.

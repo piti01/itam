@@ -17,8 +17,9 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/virtuelle-assets', [VirtualAssetController::class, 'index'])->name('virtual-assets.index');
     Route::get('/virtuelle-assets/{virtualAsset}', [VirtualAssetController::class, 'show'])->name('virtual-assets.show');
 
-    // Schreibende Aktionen – nur „Geräte verwalten".
-    Route::middleware('admin')->group(function () {
+    // Schreibende Aktionen – nur „Geräte verwalten". Wer was bei welchem
+    // Mandanten ändern oder löschen darf, prüft zusätzlich die Policy.
+    Route::middleware('can:manage-assets')->group(function () {
         Route::get('/virtuelle-assets-neu', [VirtualAssetController::class, 'create'])->name('virtual-assets.create');
         Route::post('/virtuelle-assets', [VirtualAssetController::class, 'store'])->name('virtual-assets.store');
         Route::get('/virtuelle-assets/{virtualAsset}/bearbeiten', [VirtualAssetController::class, 'edit'])->name('virtual-assets.edit');

@@ -61,6 +61,11 @@ class LoginController extends Controller
             $credentials['tenant_id'] = $tenant->id;
         }
 
+        // Benutzer deaktivierter Mandanten gelten als unbekannt.
+        $credentials[] = fn ($query) => $query->whereDoesntHave(
+            'tenant', fn ($tenant) => $tenant->where('is_active', false)
+        );
+
         // Dauer der Remember-Me-Cookies begrenzen (Standard wären 5 Jahre).
         Auth::guard('web')->setRememberDuration(60 * 24 * self::REMEMBER_DAYS);
 

@@ -54,14 +54,15 @@ Route::middleware(['web', 'auth'])->group(function () {
         Route::get('/geraete/{asset}/bearbeiten', [AssetController::class, 'edit'])->name('assets.edit');
         Route::put('/geraete/{asset}', [AssetController::class, 'update'])->name('assets.update');
 
+        // Löschen dürfen laut Policy nur Mandanten- und globale Administratoren.
+        Route::delete('/geraete/{asset}', [AssetController::class, 'destroy'])->name('assets.destroy');
+
         // Interne Bemerkungen (inline auf der Geräteseite)
         Route::put('/geraete/{asset}/notizen', [AssetController::class, 'updateNotes'])->name('assets.notes');
     });
 
-    // Löschen sowie die Supporthistorie bleiben Administratoren vorbehalten.
+    // Die Supporthistorie bleibt Administratoren vorbehalten.
     Route::middleware('admin')->group(function () {
-        Route::delete('/geraete/{asset}', [AssetController::class, 'destroy'])->name('assets.destroy');
-
         Route::post('/geraete/{asset}/support', [SupportEventController::class, 'store'])->name('support-events.store');
         Route::put('/support-eintraege/{supportEvent}', [SupportEventController::class, 'update'])->name('support-events.update');
         Route::delete('/support-eintraege/{supportEvent}', [SupportEventController::class, 'destroy'])->name('support-events.destroy');

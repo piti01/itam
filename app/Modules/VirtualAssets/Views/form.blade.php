@@ -22,7 +22,7 @@
                                     class="{{ $errors->has('tenant_id') ? 'is-invalid' : '' }}">
                                 <option value="">{{ __('common.choose') }}</option>
                                 @foreach ($tenants as $tenant)
-                                    <option value="{{ $tenant->id }}" @selected((string)old('tenant_id') === (string)$tenant->id)>{{ $tenant->name }}</option>
+                                    <option value="{{ $tenant->id }}" @selected((string)old('tenant_id', $asset->tenant_id) === (string)$tenant->id)>{{ $tenant->name }}</option>
                                 @endforeach
                             </select>
                         @endif

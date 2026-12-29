@@ -18,7 +18,7 @@ Korrekturen erscheinen nur als neues Release. Unterstützt wird jeweils die neue
 | Mandantentrennung | Globaler Query-Scope auf jeder Abfrage, ohne Kontext kein Ergebnis; zusätzlich Policies je Datensatz |
 | Rechte | Rollen Administrator, Mandanten-Administrator und Kunde, dazu Einzelrechte; geprüft auf dem Server |
 | Anmeldung | Rate-Limit, neue Session-ID nach dem Login, bcrypt, Passwörter ab 12 Zeichen mit allen Zeichenklassen |
-| Sitzungen | Verschlüsselt, Cookies `HttpOnly`, `Secure` und `SameSite=lax` |
+| Sitzungen | Verschlüsselt, Cookies `HttpOnly`, `Secure` und `SameSite=lax`; ein neues Passwort oder ein deaktivierter Mandant beendet sie |
 | Skripte im Browser | Content-Security-Policy ohne `unsafe-inline` für Skripte, Nonce je Anfrage, Subresource Integrity, keine fremden Server |
 | Rechtstexte | HTML wird über eine Positivliste gefiltert |
 | Logo-Uploads | Bilder werden neu enkodiert, der Webserver führt unter `/storage` nichts aus |

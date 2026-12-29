@@ -96,7 +96,10 @@ class AssetController extends Controller
         $this->authorize('create', Asset::class);
 
         // Standard-Status: persönliche Vorgabe des Benutzers, sonst Systemstandard.
-        $asset = new Asset(['status' => $request->user()->defaultAssetStatus()]);
+        $asset = new Asset([
+            'status' => $request->user()->defaultAssetStatus(),
+            'tenant_id' => $request->user()->tenant_id,
+        ]);
 
         // Duplizieren: Werte einer Vorlage übernehmen, aber die je Gerät
         // eindeutigen Felder (Seriennummer, Inventar-Nr.) bewusst leer lassen.
@@ -195,8 +198,11 @@ class AssetController extends Controller
      */
     protected function validateData(Request $request, ?Asset $asset = null): array
     {
-        // Admin wählt den Mandanten frei; bestehende Geräte behalten ihren.
-        $tenantId = $asset?->tenant_id ?? $request->input('tenant_id');
+        // Nur globale Administratoren wählen den Mandanten frei, alle anderen
+        // legen immer beim eigenen an. Bestehende Geräte behalten ihren.
+        $user = $request->user();
+        $tenantId = $asset?->tenant_id
+            ?? ($user->isAdmin() ? $request->input('tenant_id') : $user->tenant_id);
 
         $data = $request->validate([
             'tenant_id' => [
@@ -253,6 +259,8 @@ class AssetController extends Controller
         // Beim Bearbeiten den Mandanten nicht aus dem Formular übernehmen.
         if ($asset) {
             unset($data['tenant_id']);
+        } else {
+            $data['tenant_id'] = $tenantId;
         }
 
         return $data;
@@ -280,7 +288,7 @@ class AssetController extends Controller
     {
         return [
             'asset' => $asset,
-            'tenants' => Tenant::orderBy('name')->get(),
+            'tenants' => Tenant::selectableBy(auth()->user())->orderBy('name')->get(),
             'categories' => Category::forKind('hardware')->with('tenant')->orderBy('name')->get(),
             'locations' => Location::with('tenant')->orderBy('name')->get(),
             'warrantyTypes' => WarrantyType::with('tenant')->orderBy('name')->get(),

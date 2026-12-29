@@ -60,6 +60,7 @@ class VirtualAssetController extends Controller
         $type = in_array($request->query('type'), $types, true) ? $request->query('type') : 'software';
 
         return view('virtual::form', $this->formData(new VirtualAsset([
+            'tenant_id' => $request->user()->tenant_id,
             'status' => 'active',
             'type' => $type,
         ])));
@@ -125,8 +126,11 @@ class VirtualAssetController extends Controller
      */
     protected function validateData(Request $request, ?VirtualAsset $asset = null): array
     {
-        // Admin wählt den Mandanten frei; bestehende Assets behalten ihren.
-        $tenantId = $asset?->tenant_id ?? $request->input('tenant_id');
+        // Nur globale Administratoren wählen den Mandanten frei, alle anderen
+        // legen immer beim eigenen an. Bestehende Assets behalten ihren.
+        $user = $request->user();
+        $tenantId = $asset?->tenant_id
+            ?? ($user->isAdmin() ? $request->input('tenant_id') : $user->tenant_id);
 
         $data = $request->validate([
             'tenant_id' => [
@@ -199,6 +203,8 @@ class VirtualAssetController extends Controller
         // Beim Bearbeiten den Mandanten nicht aus dem Formular übernehmen.
         if ($asset) {
             unset($data['tenant_id']);
+        } else {
+            $data['tenant_id'] = $tenantId;
         }
 
         return $data;
@@ -222,7 +228,7 @@ class VirtualAssetController extends Controller
 
         return [
             'asset' => $asset,
-            'tenants' => Tenant::orderBy('name')->get(),
+            'tenants' => Tenant::selectableBy(auth()->user())->orderBy('name')->get(),
             'categories' => Category::forKind('virtual')->with('tenant')->orderBy('name')->get(),
             'assets' => Asset::with('tenant')->orderBy('name')->get(),
             'types' => $types,

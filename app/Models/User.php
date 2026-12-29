@@ -95,6 +95,12 @@ class User extends Authenticatable
         return $this->hasOne(UserCryptoKey::class);
     }
 
+    /** Gehört zu einem deaktivierten Mandanten und darf daher nicht hinein. */
+    public function isLockedOut(): bool
+    {
+        return $this->tenant?->is_active === false;
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;
