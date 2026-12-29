@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Route;
 // Authentifizierung
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
-    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:10,1,login');
 
     /*
      * Mandantenspezifische Anmeldung, z. B. /login/musterstadt.
@@ -28,7 +28,7 @@ Route::middleware('guest')->group(function () {
      */
     Route::get('/login/{tenant:slug}', [LoginController::class, 'showForTenant'])->name('login.tenant');
     Route::post('/login/{tenant:slug}', [LoginController::class, 'store'])
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:10,1,login')
         ->name('login.tenant.store');
 });
 
@@ -59,7 +59,9 @@ Route::middleware('auth')->group(function () {
     // Persönliche Einstellungen (z. B. Auflösung des Etikettendruckers)
     Route::get('/einstellungen', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::put('/einstellungen', [SettingsController::class, 'update'])->name('settings.update');
-    Route::put('/einstellungen/passwort', [SettingsController::class, 'updatePassword'])->name('settings.password');
+    Route::put('/einstellungen/passwort', [SettingsController::class, 'updatePassword'])
+        ->middleware('throttle:10,1,password')
+        ->name('settings.password');
 
     // Clientseitige Produkt-Key-Verschlüsselung: verpacktes Master-Key-Material.
     Route::get('/krypto/schluessel', [CryptoKeyController::class, 'show'])->name('crypto.key.show');

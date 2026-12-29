@@ -78,27 +78,12 @@ class LocationController extends Controller
     protected function validateData(Request $request, ?Location $location = null): array
     {
         $data = $request->validate([
-            // Leer/keine Angabe ⇒ global (nur System-Admins, siehe unten).
-            'tenant_id' => ['nullable', Rule::exists('tenants', 'id')],
+            // Leer/keine Angabe ⇒ global (nur System-Admins, siehe tenantIdFor).
+            'tenant_id' => ['nullable', 'integer', Rule::exists('tenants', 'id')],
             'name' => ['required', 'string', 'max:160'],
             'address' => ['nullable', 'string', 'max:255'],
         ]);
 
-        if ($location) {
-            unset($data['tenant_id']);
-        } else {
-            /*
-             * Nur globale Administratoren wählen den Mandanten frei (leer =
-             * global). Für alle anderen zählt der eigene Mandant, egal was im
-             * Formularfeld steht – sonst ließen sich Datensätze bei fremden
-             * Mandanten anlegen.
-             */
-            $user = $request->user();
-            $data['tenant_id'] = $user->isAdmin()
-                ? ($request->input('tenant_id') === null ? null : (int) $request->input('tenant_id'))
-                : $user->tenant_id;
-        }
-
-        return $data;
+        return ['tenant_id' => $this->tenantIdFor($request, $location)] + $data;
     }
 }

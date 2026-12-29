@@ -127,8 +127,7 @@ composer install --no-dev --optimize-autoloader
 cp .env.example .env
 php artisan key:generate
 #   .env anpassen: APP_URL, COMPANY_NAME, DB_*
-#   ADMIN_EMAIL und ADMIN_PASSWORD JETZT setzen – sonst wird in Schritt 5
-#   ein bekanntes Standardpasswort vergeben.
+#   ADMIN_EMAIL und am besten auch ADMIN_PASSWORD setzen.
 
 # 3) Datenbank in MariaDB anlegen
 #   CREATE DATABASE assetmanagement CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -153,13 +152,9 @@ php artisan view:cache
 ### Erster Zugang
 
 Der Seeder legt genau einen Benutzer an: den Administrator aus `ADMIN_EMAIL`
-und `ADMIN_PASSWORD`. Sind die Werte in der `.env` nicht gesetzt, greifen die
-Vorgaben `admin@example.de` / `admin12345` – der Seeder weist beim Ausführen
-ausdrücklich darauf hin.
-
-> **Wichtig:** `ADMIN_EMAIL` und `ADMIN_PASSWORD` vor Schritt 5 in der `.env`
-> setzen. Andernfalls läuft die Installation mit einem öffentlich bekannten
-> Passwort – das Konto hat Vollzugriff auf **alle** Mandanten.
+und `ADMIN_PASSWORD`. Ohne `ADMIN_EMAIL` heißt er `admin@example.de`, ohne
+`ADMIN_PASSWORD` erzeugt der Seeder ein Zufallspasswort und zeigt es **einmal**
+an. Ein erneuter Lauf ändert das Passwort nur, wenn `ADMIN_PASSWORD` gesetzt ist.
 
 Mandanten, Benutzer und Geräte werden anschließend über die Oberfläche
 angelegt. Demodaten bringt die Anwendung bewusst nicht mit.
@@ -187,7 +182,7 @@ server {
 
     # Sicherheits-Header (bei Apache erledigt das public/.htaccess)
     add_header X-Content-Type-Options "nosniff"                 always;
-    add_header X-Frame-Options        "SAMEORIGIN"              always;
+    add_header X-Frame-Options        "DENY"                    always;
     add_header Referrer-Policy        "strict-origin-when-cross-origin" always;
 
     location / {
@@ -251,7 +246,6 @@ Die App ist Galera-tauglich vorbereitet:
   ```env
   SESSION_DRIVER=database
   CACHE_STORE=database
-  QUEUE_CONNECTION=database
   ```
 
   So sind Sessions/Cache über alle App-Knoten hinweg konsistent (kein Sticky-
@@ -297,9 +291,12 @@ composer install     # mit dev-Paketen
 php artisan test     # SQLite im Speicher, braucht keine .env
 ```
 
-Die CI führt die Tests bei jedem Push auf `main` und jedem Pull Request aus, mit PHP 8.3 und
-8.4 und jeweils gegen SQLite und MariaDB. Dazu prüft sie die Abhängigkeiten auf
+Die CI führt die Tests bei jedem Push auf `main` und jedem Pull Request aus, mit PHP 8.3 bis
+8.5 und jeweils gegen SQLite und MariaDB. Dazu prüft sie die Abhängigkeiten auf
 bekannte Schwachstellen.
+
+Abhängigkeiten auflisten, aktualisieren und testen: `.github/dependencies.sh list`, `update` und
+`check`. Dependabot öffnet dafür auch Pull Requests, die dieselbe Prüfung durchlaufen.
 
 Regeln für Änderungen am Code, auch für Coding-Agenten, stehen in [AGENTS.md](AGENTS.md).
 

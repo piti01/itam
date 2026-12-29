@@ -14,7 +14,6 @@ return [
     'contents' => 'Contents',
     'search_placeholder' => 'Search the guide …',
     'search_label' => 'Search the guide',
-    'search_clear' => 'Clear search',
     'no_results' => 'Nothing found. Try a different search term.',
     'match_count' => ':count matches',
 

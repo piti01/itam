@@ -110,15 +110,6 @@ class Tenant extends Model
         return __($this->isCompany() ? 'label.ownership_company' : 'label.ownership_private');
     }
 
-    /**
-     * Vollständige Eigentums-Zeile fürs Inventaretikett.
-     * Firma → „Eigentum der <Firmenname>", sonst → „Eigentum von <Name>".
-     */
-    public function ownershipLabel(): string
-    {
-        return $this->ownershipPrefix().' '.$this->name;
-    }
-
     public function users(): HasMany
     {
         return $this->hasMany(User::class);
@@ -127,5 +118,10 @@ class Tenant extends Model
     public function assets(): HasMany
     {
         return $this->hasMany(Asset::class);
+    }
+
+    public function virtualAssets(): HasMany
+    {
+        return $this->hasMany(VirtualAsset::class);
     }
 }

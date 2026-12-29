@@ -356,9 +356,10 @@ sudo -u deploy php artisan route:cache
 sudo -u deploy php artisan view:cache
 ```
 
-Der Seeder gibt die angelegte Administrator-Adresse aus. Erscheint zusätzlich
-die Warnung *„Es wurde das Standardpasswort vergeben"*, war `ADMIN_PASSWORD`
-leer — dann `.env` korrigieren und `db:seed --force` erneut ausführen.
+Der Seeder gibt die angelegte Administrator-Adresse aus. War `ADMIN_PASSWORD`
+leer, erzeugt er ein Zufallspasswort und zeigt es **nur dieses eine Mal** an —
+jetzt notieren. Verloren? `ADMIN_PASSWORD` setzen und `db:seed --force` erneut
+ausführen; ohne den Wert bleibt das Passwort eines bestehenden Kontos unberührt.
 
 Alle Artisan-Befehle laufen als `deploy` — nie als `www-data`. Schlägt einer
 davon mit *„Permission denied"* fehl, stimmen die Rechte aus Schritt 6 nicht;
@@ -457,7 +458,7 @@ server {
 
     # Sicherheits-Header
     add_header X-Content-Type-Options "nosniff"                       always;
-    add_header X-Frame-Options        "SAMEORIGIN"                    always;
+    add_header X-Frame-Options        "DENY"                          always;
     add_header Referrer-Policy        "strict-origin-when-cross-origin" always;
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 

@@ -26,6 +26,18 @@ class UserCryptoKey extends Model
         'scheme_version',
     ];
 
+    /** Regeln für das vom Browser gelieferte Schlüsselmaterial; $presence ist required oder nullable. */
+    public static function rules(string $presence = 'required'): array
+    {
+        return [
+            'wrapped_master_key' => [$presence, 'string', 'max:2000'],
+            'kdf_salt' => [$presence, 'string', 'max:255'],
+            'kdf_iterations' => [$presence, 'integer', 'min:100000', 'max:5000000'],
+            'kdf_algo' => [$presence, 'string', 'max:32'],
+            'scheme_version' => [$presence, 'integer', 'min:1', 'max:255'],
+        ];
+    }
+
     protected function casts(): array
     {
         return [

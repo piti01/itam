@@ -13,28 +13,19 @@ use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
-    public function show(Request $request)
+    public function show()
     {
-        if (Auth::check()) {
-            return redirect()->route('dashboard');
-        }
-
         return view('auth.login', ['tenant' => null]);
     }
 
     /**
      * Mandantenspezifische Anmeldeseite (/login/{slug}).
      *
-     * Zeigt Logo und Name des Mandanten – sonst identisch zur allgemeinen
-     * Anmeldung. Die Zugangsdaten entscheiden weiterhin allein darüber, wer
-     * hereinkommt; der Mandant im Pfad ist reine Aufmachung.
+     * Zeigt Logo und Name des Mandanten; anmelden können sich hier nur dessen
+     * Benutzer (siehe store()).
      */
-    public function showForTenant(Request $request, Tenant $tenant)
+    public function showForTenant(Tenant $tenant)
     {
-        if (Auth::check()) {
-            return redirect()->route('dashboard');
-        }
-
         return view('auth.login', ['tenant' => $tenant]);
     }
 

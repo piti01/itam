@@ -27,9 +27,10 @@ use Illuminate\Support\Facades\Route;
  * Die Mengenbegrenzung ist nötig, weil hier als einziger Stelle der
  * Anwendung ein nicht angemeldeter Aufruf eine Session anlegt (das Ziel
  * wird für die Weiterleitung nach dem Login gemerkt). Ohne Begrenzung
- * ließe sich die sessions-Tabelle von außen beliebig füllen.
+ * ließe sich die sessions-Tabelle von außen beliebig füllen. Der eigene
+ * Zähler („scan") verhindert, dass Scans die Anmeldeversuche aufbrauchen.
  */
-Route::middleware(['web', 'throttle:30,1'])->group(function () {
+Route::middleware(['web', 'throttle:30,1,scan'])->group(function () {
     Route::get('/a/{publicId}', [AssetController::class, 'scan'])->name('assets.scan');
 });
 
@@ -57,12 +58,16 @@ Route::middleware(['web', 'auth'])->group(function () {
         // Löschen dürfen laut Policy nur Mandanten- und globale Administratoren.
         Route::delete('/geraete/{asset}', [AssetController::class, 'destroy'])->name('assets.destroy');
 
+        // Autofill aus Vorlagen für das Anlege-Formular
+        Route::get('/vorlagen/suche', [TemplateController::class, 'suggest'])->name('templates.suggest');
+
         // Interne Bemerkungen (inline auf der Geräteseite)
         Route::put('/geraete/{asset}/notizen', [AssetController::class, 'updateNotes'])->name('assets.notes');
     });
 
-    // Die Supporthistorie bleibt Administratoren vorbehalten.
-    Route::middleware('admin')->group(function () {
+    // Supporthistorie: Einzelrecht „Supporteinträge anlegen". Löschen dürfen laut
+    // Policy nur Mandanten- und globale Administratoren.
+    Route::middleware('can:manage-support')->group(function () {
         Route::post('/geraete/{asset}/support', [SupportEventController::class, 'store'])->name('support-events.store');
         Route::put('/support-eintraege/{supportEvent}', [SupportEventController::class, 'update'])->name('support-events.update');
         Route::delete('/support-eintraege/{supportEvent}', [SupportEventController::class, 'destroy'])->name('support-events.destroy');
@@ -79,7 +84,6 @@ Route::middleware(['web', 'auth'])->group(function () {
      */
     Route::middleware('can:manage-master-data')->group(function () {
         // Vorlagen (Autofill, Hardware + virtuell)
-        Route::get('/vorlagen/suche', [TemplateController::class, 'suggest'])->name('templates.suggest');
         Route::resource('vorlagen', TemplateController::class)
             ->except(['show'])
             ->parameters(['vorlagen' => 'assetTemplate'])

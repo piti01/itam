@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Setzt Content-Security-Policy und weitere Sicherheits-Header auf jede
- * Web-Antwort. Konfiguration in config/security.php.
+ * Antwort, auch auf Fehlerseiten. Konfiguration in config/security.php.
  *
  * Die CSP ist die eigentliche Verteidigung gegen eingeschleustes/fremdes
  * JavaScript – wichtig als Ergänzung zur clientseitigen Produkt-Key-
@@ -18,14 +18,7 @@ class SecurityHeaders
 {
     public function handle(Request $request, Closure $next): Response
     {
-        /** @var Response $response */
         $response = $next($request);
-
-        // Auf binäre Streams (Downloads) keine CSP nötig/erwünscht.
-        if ($response instanceof \Symfony\Component\HttpFoundation\BinaryFileResponse
-            || $response instanceof \Symfony\Component\HttpFoundation\StreamedResponse) {
-            return $response;
-        }
 
         $headers = $response->headers;
 

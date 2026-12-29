@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\UserCryptoKey;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
@@ -37,10 +39,10 @@ class SettingsController extends Controller
         ]);
 
         $user = auth()->user();
-        $user->label_dpi = $data['label_dpi'] ?: null;
-        $user->label_format = $data['label_format'] ?: null;
-        $user->default_asset_status = $data['default_asset_status'] ?: null;
-        $user->locale = $data['locale'] ?: null;
+        $user->label_dpi = $data['label_dpi'] ?? null;
+        $user->label_format = $data['label_format'] ?? null;
+        $user->default_asset_status = $data['default_asset_status'] ?? null;
+        $user->locale = $data['locale'] ?? null;
         $user->save();
 
         return redirect()->route('settings.edit')->with('status', __('settings.saved'));
@@ -66,30 +68,19 @@ class SettingsController extends Controller
         $hasCryptoKey = $user->cryptoKey()->exists();
 
         // Nur verlangen, wenn überhaupt Schlüsselmaterial existiert.
-        $rewrapRule = $hasCryptoKey ? 'required' : 'nullable';
+        $keyRules = UserCryptoKey::rules($hasCryptoKey ? 'required' : 'nullable');
 
         $data = $request->validate([
             'current_password' => ['required', 'current_password'],
             'password' => User::passwordRules(),
-            'wrapped_master_key' => [$rewrapRule, 'string', 'max:2000'],
-            'kdf_salt' => [$rewrapRule, 'string', 'max:255'],
-            'kdf_iterations' => [$rewrapRule, 'integer', 'min:100000', 'max:5000000'],
-            'kdf_algo' => [$rewrapRule, 'string', 'max:32'],
-            'scheme_version' => [$rewrapRule, 'integer', 'min:1', 'max:255'],
-        ]);
+        ] + $keyRules);
 
-        DB::transaction(function () use ($user, $data, $hasCryptoKey) {
+        DB::transaction(function () use ($user, $data, $hasCryptoKey, $keyRules) {
             $user->password = $data['password'];
             $user->save();
 
             if ($hasCryptoKey) {
-                $user->cryptoKey()->update([
-                    'wrapped_master_key' => $data['wrapped_master_key'],
-                    'kdf_salt' => $data['kdf_salt'],
-                    'kdf_iterations' => $data['kdf_iterations'],
-                    'kdf_algo' => $data['kdf_algo'],
-                    'scheme_version' => $data['scheme_version'],
-                ]);
+                $user->cryptoKey()->update(Arr::only($data, array_keys($keyRules)));
             }
         });
 

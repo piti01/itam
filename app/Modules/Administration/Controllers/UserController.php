@@ -7,6 +7,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 /**
@@ -73,11 +74,13 @@ class UserController extends Controller
             return back()->with('error', __('user.last_admin'))->withInput();
         }
 
-        if ($request->filled('password')) {
-            $data['password'] = $request->input('password');
-        }
+        DB::transaction(function () use ($request, $user, $data) {
+            $user->update($data);
 
-        $user->update($data);
+            if ($request->filled('password')) {
+                $user->resetPassword($request->input('password'));
+            }
+        });
 
         return redirect()->route('users.index')->with('status', __('user.updated'));
     }

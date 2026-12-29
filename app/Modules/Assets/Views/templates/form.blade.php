@@ -25,7 +25,7 @@
                     <div class="field">
                         <label for="category_id">{{ __('common.category') }}</label>
                         <select name="category_id" id="category_id" class="{{ $errors->has('category_id') ? 'is-invalid' : '' }}">
-                            <option value="">— keine —</option>
+                            <option value="">{{ __('common.none') }}</option>
                             @foreach ($categories as $cat)
                                 <option value="{{ $cat->id }}" data-tenant="{{ $cat->tenant_id }}" data-scope="{{ $cat->type }}"
                                         @selected((string)old('category_id', $template->category_id) === (string)$cat->id)>

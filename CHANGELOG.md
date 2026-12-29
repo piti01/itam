@@ -5,6 +5,38 @@ Buchstaben: `2026-12`, `2026-12a`, `2026-12b`.
 
 ## Unveröffentlicht
 
+**Sicherheit – bitte aktualisieren**
+
+- Der Seeder vergibt kein bekanntes Standardpasswort mehr. Ohne `ADMIN_PASSWORD` erzeugt er ein Zufallspasswort und zeigt
+  es einmal an; das Passwort eines bestehenden Administrators bleibt dann unverändert. **Wer mit dem alten
+  Standardpasswort installiert hat, muss es jetzt ändern.**
+- Texte aus Vorlagen konnten in der Vorschlagsliste der Formulare eigenes HTML einschleusen.
+- Sicherheits-Header stehen jetzt auch auf Fehlerseiten und Weiterleitungen.
+- Der Wechsel des eigenen Passworts ist auf zehn Versuche je Minute begrenzt.
+- Globale Vorlagen können nicht mehr auf Kategorien einzelner Mandanten verweisen.
+- Mandanten mit virtuellen Assets lassen sich nicht mehr löschen. Bisher verschwanden diese ohne Hinweis mit.
+
+**Behoben**
+
+- Der nächtliche Befehl `virtual-assets:expire` lief wegen eines Syntaxfehlers nie. Beim ersten Lauf nach dem Update
+  wechseln alle inzwischen abgelaufenen virtuellen Assets auf „ausgelaufen“.
+- Das Recht „Supporteinträge anlegen“ wirkt: Es erlaubt Anlegen und Ändern im eigenen Mandanten. Löschen dürfen
+  Mandanten-Administratoren und Administratoren.
+- Vorschläge aus Vorlagen erscheinen auch für Benutzer mit dem Recht „Geräte verwalten“.
+- Setzt ein Administrator ein neues Passwort, kann der Benutzer danach wieder Produkt-Keys speichern und sein Passwort
+  selbst ändern. Der alte Schlüssel wird dabei gelöscht; die damit verschlüsselten Produkt-Keys waren schon bisher nicht
+  mehr lesbar.
+- Viele QR-Scans sperren nicht mehr die Anmeldung.
+- Das Garantieende springt nicht mehr in den Folgemonat: 31.08. plus 6 Monate ergibt den 28.02. Der nächtliche Lauf
+  korrigiert vorhandene Werte.
+- Fehlerseiten bei leerem Kürzel eines Mandanten, bei bereits vergebener Inventar-Nummer und bei unvollständigen
+  Einstellungen.
+
+**Für Betreiber**
+
+- `MAIL_*` und `QUEUE_CONNECTION` in der `.env` haben keine Funktion und können entfallen.
+- In der nginx-Konfiguration `X-Frame-Options` auf `DENY` setzen, siehe [INSTALL.md](INSTALL.md).
+
 ## 2026-12a
 
 **Sicherheit – bitte aktualisieren**

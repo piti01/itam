@@ -25,8 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
             SetLocale::class,
             SetTenantContext::class,
             PreventBrowserCache::class,
-            SecurityHeaders::class,
         ]);
+
+        // Global statt nur in der web-Gruppe: So tragen auch Fehlerseiten und
+        // Weiterleitungen zur Anmeldung die Sicherheits-Header.
+        $middleware->append(SecurityHeaders::class);
 
         // Prüft bei jeder Anfrage den Passwort-Hash der Sitzung: Ein neues
         // Passwort beendet damit alle anderen Sitzungen des Benutzers.

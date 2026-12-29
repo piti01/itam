@@ -91,7 +91,7 @@ class AssetTemplate extends Model
         $words = preg_split('/\s+/u', trim((string) $term), -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
         foreach ($words as $word) {
-            $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $word).'%';
+            $like = '%'.addcslashes($word, '\\\\%_').'%';
 
             $query->where(function (Builder $q) use ($like) {
                 $q->where('name', 'like', $like)

@@ -15,7 +15,7 @@ return [
     'tenant_hint' => 'Systemadministratoren benötigen keinen Mandanten.',
     'password' => 'Passwort',
     'password_repeat' => 'Passwort wiederholen',
-    'password_hint_edit' => 'Leer lassen = unverändert. Mindestens 12 Zeichen, davon je mindestens ein Großbuchstabe, ein Kleinbuchstabe, eine Zahl und ein Sonderzeichen.',
+    'password_hint_edit' => 'Leer lassen = unverändert. Mindestens 12 Zeichen, davon je mindestens ein Großbuchstabe, ein Kleinbuchstabe, eine Zahl und ein Sonderzeichen. Mit einem neuen Passwort gehen die verschlüsselten Produkt-Keys des Benutzers verloren.',
     'password_hint_new' => 'Mindestens 12 Zeichen, davon je mindestens ein Großbuchstabe, ein Kleinbuchstabe, eine Zahl und ein Sonderzeichen.',
     'permissions' => 'Einzelrechte',
     'permissions_hint' => 'Nur für die Rolle „Nutzer“ – Administratoren dürfen ohnehin alles.',

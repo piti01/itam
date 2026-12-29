@@ -7,6 +7,7 @@ use App\Models\Asset;
 use App\Modules\Assets\Support\AssetQr;
 use App\Modules\Assets\Support\AssetZpl;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class LabelController extends Controller
 {
@@ -35,14 +36,7 @@ class LabelController extends Controller
     {
         $this->authorize('print-labels');
 
-        $assets = Asset::with('tenant')
-            ->whereIn('id', $this->requestedIds($request))
-            ->orderBy('asset_tag')
-            ->get();
-
-        abort_if($assets->isEmpty(), 404, 'Keine Geräte für den Etikettendruck ausgewählt.');
-
-        return $this->renderSheet($assets, $request);
+        return $this->renderSheet($this->requestedAssets($request), $request);
     }
 
     /** Einzelnes Etikett für ein Gerät. */
@@ -64,18 +58,12 @@ class LabelController extends Controller
     {
         $this->authorize('print-labels');
 
-        $assets = Asset::with('tenant')
-            ->whereIn('id', $this->requestedIds($request))
-            ->orderBy('asset_tag')
-            ->get();
-
-        abort_if($assets->isEmpty(), 404, 'Keine Geräte für den Etikettendruck ausgewählt.');
-
+        $assets = $this->requestedAssets($request);
         $format = $this->resolveFormat($request->query('format'));
         $zpl = AssetZpl::sheet($assets, $format);
 
         $filename = $assets->count() === 1
-            ? 'etikett-'.$assets->first()->asset_tag.'.zpl'
+            ? 'etikett-'.preg_replace('/[^A-Za-z0-9._-]+/', '_', $assets->first()->asset_tag).'.zpl'
             : 'etiketten-'.now()->format('Ymd-His').'.zpl';
 
         return response($zpl, 200, [
@@ -87,7 +75,7 @@ class LabelController extends Controller
         ]);
     }
 
-    protected function renderSheet($assets, Request $request)
+    protected function renderSheet(Collection $assets, Request $request)
     {
         $format = $this->resolveFormat($request->query('format'));
 
@@ -107,14 +95,17 @@ class LabelController extends Controller
         ]);
     }
 
-    /** Geräte-IDs aus dem ids-Query-Parameter („1,2,3"). */
-    protected function requestedIds(Request $request): \Illuminate\Support\Collection
+    /** Geräte aus dem ids-Query-Parameter („1,2,3"); fremde filtert der Mandanten-Scope heraus. */
+    protected function requestedAssets(Request $request): Collection
     {
-        return collect(explode(',', (string) $request->query('ids')))
-            ->map(fn ($id) => (int) trim($id))
-            ->filter()
-            ->unique()
-            ->values();
+        $assets = Asset::with('tenant')
+            ->whereIn('id', array_map('intval', explode(',', (string) $request->query('ids'))))
+            ->orderBy('asset_tag')
+            ->get();
+
+        abort_if($assets->isEmpty(), 404);
+
+        return $assets;
     }
 
     /** @return array{key:string,label:string,w:float,h:float,qr:int} */
@@ -123,7 +114,7 @@ class LabelController extends Controller
         $formats = config('assetmanagement.label_formats');
         $key = $key && isset($formats[$key])
             ? $key
-            : (auth()->user()?->labelFormat() ?? config('assetmanagement.default_label_format'));
+            : auth()->user()->labelFormat();
 
         return ['key' => $key] + $formats[$key];
     }

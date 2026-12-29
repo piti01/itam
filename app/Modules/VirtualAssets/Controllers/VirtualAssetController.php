@@ -22,7 +22,7 @@ class VirtualAssetController extends Controller
 
         $assets = VirtualAsset::with(['category', 'tenant'])
             ->when(array_key_exists((string) $request->query('type'), $types),
-                fn ($q) => $q->ofType($request->query('type')))
+                fn ($q) => $q->where('type', $request->query('type')))
             ->search($request->query('q'))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->query('status')))
             ->when($request->filled('category'), fn ($q) => $q->where('category_id', $request->query('category')))
@@ -126,15 +126,11 @@ class VirtualAssetController extends Controller
      */
     protected function validateData(Request $request, ?VirtualAsset $asset = null): array
     {
-        // Nur globale Administratoren wählen den Mandanten frei, alle anderen
-        // legen immer beim eigenen an. Bestehende Assets behalten ihren.
-        $user = $request->user();
-        $tenantId = $asset?->tenant_id
-            ?? ($user->isAdmin() ? $request->input('tenant_id') : $user->tenant_id);
+        $tenantId = $this->tenantIdFor($request, $asset);
 
         $data = $request->validate([
             'tenant_id' => [
-                $asset ? 'sometimes' : 'required',
+                $asset ? 'sometimes' : 'required', 'integer',
                 Rule::exists('tenants', 'id'),
             ],
             'type' => ['required', Rule::in(array_keys(config('assetmanagement.virtual_asset_types')))],
@@ -144,11 +140,7 @@ class VirtualAssetController extends Controller
                 Rule::unique('virtual_assets', 'asset_tag')->ignore($asset?->id),
             ],
             // Eigene Kategorien des Mandanten ODER globale (tenant_id NULL).
-            'category_id' => [
-                'nullable',
-                Rule::exists('categories', 'id')
-                    ->where(fn ($q) => $q->where('tenant_id', $tenantId)->orWhereNull('tenant_id')),
-            ],
+            'category_id' => ['nullable', $this->existsForTenant('categories', $tenantId)],
             'status' => ['required', Rule::in(array_keys(config('assetmanagement.virtual_statuses')))],
             'assigned_to' => ['nullable', 'string', 'max:255'],
             'publisher' => ['nullable', 'string', 'max:255'],
@@ -200,14 +192,7 @@ class VirtualAssetController extends Controller
             }
         }
 
-        // Beim Bearbeiten den Mandanten nicht aus dem Formular übernehmen.
-        if ($asset) {
-            unset($data['tenant_id']);
-        } else {
-            $data['tenant_id'] = $tenantId;
-        }
-
-        return $data;
+        return ['tenant_id' => $tenantId] + $data;
     }
 
     /** Gemeinsame Daten fürs Anlege-/Bearbeiten-Formular. */

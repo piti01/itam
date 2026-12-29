@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Tenant;
 use App\Models\User;
+use App\Models\UserCryptoKey;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -132,5 +133,33 @@ class UserAccessTest extends TestCase
 
         $this->post(route('login.tenant.store', $tenant), $credentials)->assertRedirect(route('dashboard'));
         $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_password_reset_by_an_admin_discards_only_the_key_that_no_longer_fits(): void
+    {
+        $user = $this->customerFor(Tenant::factory()->create());
+        $key = ['wrapped_master_key' => 'x', 'kdf_salt' => 'x', 'kdf_iterations' => 600000, 'kdf_algo' => 'PBKDF2-SHA256', 'scheme_version' => 1];
+        UserCryptoKey::create(['user_id' => $user->id] + $key);
+        $data = ['name' => 'Umbenannt', 'email' => $user->email, 'role' => $user->role, 'tenant_id' => $user->tenant_id];
+
+        $this->actingAs($this->admin())->put(route('users.update', $user), $data)->assertSessionHasNoErrors();
+        $this->assertDatabaseCount('user_crypto_keys', 1);
+
+        $this->put(route('users.update', $user), $data + [
+            'password' => self::PASSWORD, 'password_confirmation' => self::PASSWORD,
+        ])->assertSessionHasNoErrors();
+        $this->assertDatabaseCount('user_crypto_keys', 0);
+
+        // Danach ist der Benutzer wieder handlungsfähig.
+        $this->flushSession();
+        $this->actingAs($user->fresh())->postJson(route('crypto.key.store'), $key)->assertCreated();
+    }
+
+    public function test_settings_accept_missing_fields(): void
+    {
+        $this->actingAs($this->admin())->put(route('settings.update'), ['locale' => 'en'])
+            ->assertRedirect(route('settings.edit'))->assertSessionHasNoErrors();
+
+        $this->assertSame('en', User::first()->locale);
     }
 }

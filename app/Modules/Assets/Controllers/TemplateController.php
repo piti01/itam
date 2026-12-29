@@ -26,7 +26,7 @@ class TemplateController extends Controller
         $types = $this->typeList();
 
         $templates = AssetTemplate::with(['tenant', 'category'])
-            ->when($request->filled('q'), fn ($q) => $q->where('name', 'like', '%'.$request->query('q').'%'))
+            ->search($request->query('q'))
             ->when(array_key_exists((string) $request->query('type'), $types),
                 fn ($q) => $q->where('type', $request->query('type')))
             ->orderBy('name')
@@ -82,13 +82,13 @@ class TemplateController extends Controller
     }
 
     /**
-     * JSON-Autofill fürs Anlege-Formular. `kind` grenzt auf die passende
-     * Gruppe ein: „hardware" (Geräte-Formular) oder „virtual" (virtuelles
-     * Formular).
+     * JSON-Autofill fürs Anlege-Formular – für alle, die Geräte anlegen
+     * dürfen. `kind` grenzt auf die passende Gruppe ein: „hardware" (Geräte)
+     * oder „virtual" (virtuelle Assets).
      */
     public function suggest(Request $request): JsonResponse
     {
-        $this->authorize('viewAny', AssetTemplate::class);
+        $this->authorize('manage-assets');
 
         $request->validate([
             'tenant' => ['required', Rule::exists('tenants', 'id')],
@@ -129,40 +129,28 @@ class TemplateController extends Controller
 
     protected function validateData(Request $request, ?AssetTemplate $template = null): array
     {
-        // Nur globale Administratoren wählen den Mandanten frei (leer = global).
-        $user = $request->user();
-        $tenantId = $template?->tenant_id
-            ?? ($user->isAdmin()
-                ? ($request->input('tenant_id') === null ? null : (int) $request->input('tenant_id'))
-                : $user->tenant_id);
+        $tenantId = $this->tenantIdFor($request, $template);
 
         $data = $request->validate([
-            'tenant_id' => ['nullable', Rule::exists('tenants', 'id')],
+            'tenant_id' => ['nullable', 'integer', Rule::exists('tenants', 'id')],
             'type' => ['required', Rule::in(array_keys($this->typeList()))],
             'name' => [
                 'required', 'string', 'max:191',
                 Rule::unique('asset_templates', 'name')
-                    ->where(fn ($q) => $tenantId === null ? $q->whereNull('tenant_id') : $q->where('tenant_id', $tenantId))
+                    ->where('tenant_id', $tenantId)
                     ->where('type', $request->input('type'))
                     ->ignore($template?->id),
             ],
             // Eine globale Vorlage darf nur globale Kategorien referenzieren; eine
             // mandanteneigene ihre eigenen ODER globale.
-            'category_id' => ['nullable', Rule::exists('categories', 'id')
-                ->where(fn ($q) => $q->where('tenant_id', $tenantId)->orWhereNull('tenant_id'))],
+            'category_id' => ['nullable', $this->existsForTenant('categories', $tenantId)],
             'manufacturer' => ['nullable', 'string', 'max:255'],
             'model' => ['nullable', 'string', 'max:255'],
             'publisher' => ['nullable', 'string', 'max:255'],
             'version' => ['nullable', 'string', 'max:100'],
         ]);
 
-        if ($template) {
-            unset($data['tenant_id']);
-        } else {
-            $data['tenant_id'] = $tenantId;
-        }
-
-        return $data;
+        return ['tenant_id' => $tenantId] + $data;
     }
 
     protected function formData(AssetTemplate $template): array

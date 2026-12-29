@@ -13,5 +13,4 @@ return [
     'ownership_company' => 'Property of',
     'ownership_private' => 'Property of',
     'inventory_no' => 'Inventory no.:',
-    'none_selected' => 'No devices selected for label printing.',
 ];

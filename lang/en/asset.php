@@ -23,7 +23,6 @@ return [
     'serial_too_long' => 'A single serial number may not exceed 255 characters.',
     'assigned_to' => 'Assigned to',
     'purchase_date' => 'Purchase date',
-    'purchase_price' => 'Purchase price',
     'warranty_until' => 'Support / warranty end',
     'warranty_end' => 'Warranty end',
     'age_years' => ':years yrs',
@@ -46,7 +45,6 @@ return [
 
     'delete_confirm' => 'Really delete device “:name”?',
     'created' => 'Device has been created.',
-    'updated' => 'Device has been updated.',
     'deleted' => 'Device has been deleted.',
     'tenant_field' => 'Client / customer',
     'tenant_locked' => 'The client cannot be changed after creation.',

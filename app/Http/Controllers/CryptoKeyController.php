@@ -46,13 +46,7 @@ class CryptoKeyController extends Controller
             ], 409);
         }
 
-        $data = $request->validate([
-            'wrapped_master_key' => ['required', 'string', 'max:2000'],
-            'kdf_salt' => ['required', 'string', 'max:255'],
-            'kdf_iterations' => ['required', 'integer', 'min:100000', 'max:5000000'],
-            'kdf_algo' => ['required', 'string', 'max:32'],
-            'scheme_version' => ['required', 'integer', 'min:1', 'max:255'],
-        ]);
+        $data = $request->validate(UserCryptoKey::rules());
 
         $key = new UserCryptoKey($data);
         $key->user_id = $user->id;

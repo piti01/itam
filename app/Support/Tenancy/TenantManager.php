@@ -37,10 +37,4 @@ class TenantManager
     {
         return $this->unrestricted;
     }
-
-    /** Es liegt ein gültiger, eingeschränkter Mandanten-Kontext vor. */
-    public function hasTenant(): bool
-    {
-        return $this->tenantId !== null;
-    }
 }

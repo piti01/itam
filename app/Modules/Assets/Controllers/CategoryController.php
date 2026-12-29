@@ -78,41 +78,20 @@ class CategoryController extends Controller
 
     protected function validateData(Request $request, ?Category $category = null): array
     {
-        $tenantId = $category?->tenant_id ?? $this->resolveTenantId($request);
+        $tenantId = $this->tenantIdFor($request, $category);
 
         $data = $request->validate([
-            // Leer/keine Angabe ⇒ global (nur System-Admins, siehe resolveTenantId).
-            'tenant_id' => ['nullable', Rule::exists('tenants', 'id')],
+            // Leer/keine Angabe ⇒ global (nur System-Admins, siehe tenantIdFor).
+            'tenant_id' => ['nullable', 'integer', Rule::exists('tenants', 'id')],
             'name' => [
                 'required', 'string', 'max:120',
                 Rule::unique('categories', 'name')
-                    ->where(fn ($q) => $tenantId === null ? $q->whereNull('tenant_id') : $q->where('tenant_id', $tenantId))
+                    ->where('tenant_id', $tenantId)
                     ->ignore($category?->id),
             ],
             'type' => ['required', Rule::in(Category::TYPES)],
         ]);
 
-        if ($category) {
-            unset($data['tenant_id']);
-        } else {
-            $data['tenant_id'] = $tenantId;
-        }
-
-        return $data;
-    }
-
-    /**
-     * Nur globale Administratoren wählen den Mandanten frei. Für alle
-     * anderen zählt der eigene Mandant, egal was im Formularfeld steht –
-     * sonst ließen sich über tenant_id Datensätze bei fremden Mandanten
-     * anlegen.
-     */
-    protected function resolveTenantId(Request $request): ?int
-    {
-        $user = $request->user();
-
-        return $user->isAdmin()
-            ? ($request->input('tenant_id') === null ? null : (int) $request->input('tenant_id'))
-            : $user->tenant_id;
+        return ['tenant_id' => $tenantId] + $data;
     }
 }

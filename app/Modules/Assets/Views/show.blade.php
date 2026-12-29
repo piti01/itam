@@ -125,7 +125,7 @@
         </div>
     </div>
 
-    {{-- Supporthistorie – sichtbar für alle, bearbeitbar nur Admin --}}
+    {{-- Supporthistorie – sichtbar für alle, bearbeitbar mit Einzelrecht --}}
     <div class="card">
         <div class="card-header">
             <h2>{{ __('support.history') }}</h2>
@@ -211,11 +211,13 @@
                                         </div>
                                     </form>
 
-                                    <form method="POST" action="{{ route('support-events.destroy', $event) }}" class="mt"
-                                          data-confirm="{{ __('support.delete_confirm') }}">
-                                        @csrf @method('DELETE')
-                                        <button class="btn btn-ghost btn-sm" style="color:var(--danger)">{{ __('common.delete') }}</button>
-                                    </form>
+                                    @can('delete', $event)
+                                        <form method="POST" action="{{ route('support-events.destroy', $event) }}" class="mt"
+                                              data-confirm="{{ __('support.delete_confirm') }}">
+                                            @csrf @method('DELETE')
+                                            <button class="btn btn-ghost btn-sm" style="color:var(--danger)">{{ __('common.delete') }}</button>
+                                        </form>
+                                    @endcan
                                 </div>
                             </details>
                         @else
@@ -229,5 +231,5 @@
         </div>
     </div>
 
-    <p class="mt"><a href="{{ route('assets.index') }}">&larr; Zurück zur Geräteliste</a></p>
+    <p class="mt"><a href="{{ route('assets.index') }}">&larr; {{ __('common.back') }}</a></p>
 @endsection

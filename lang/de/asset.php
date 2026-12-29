@@ -23,7 +23,6 @@ return [
     'serial_too_long' => 'Eine einzelne Seriennummer darf höchstens 255 Zeichen haben.',
     'assigned_to' => 'Zugewiesen an',
     'purchase_date' => 'Kaufdatum',
-    'purchase_price' => 'Kaufpreis',
     'warranty_until' => 'Support-/Garantieende',
     'warranty_end' => 'Garantieende',
     'age_years' => ':years J.',
@@ -46,7 +45,6 @@ return [
 
     'delete_confirm' => 'Gerät „:name“ wirklich löschen?',
     'created' => 'Gerät wurde angelegt.',
-    'updated' => 'Gerät wurde aktualisiert.',
     'deleted' => 'Gerät wurde gelöscht.',
     'tenant_field' => 'Mandant / Kunde',
     'tenant_locked' => 'Der Mandant kann nach dem Anlegen nicht mehr geändert werden.',

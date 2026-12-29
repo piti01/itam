@@ -9,15 +9,16 @@ CSS-Datei und einfachem JavaScript, ohne Build-Schritt. Code-Kommentare, Dokumen
 composer install                              # mit dev-Paketen
 php artisan test                              # SQLite im Speicher, braucht keine .env
 php artisan test --filter=AssetAccessTest
-composer validate --strict && composer audit
+.github/dependencies.sh check                 # Pakete, Schwachstellen, Tests, Views und Routen
 ```
 
-Die CI führt die Tests mit PHP 8.3 und 8.4 aus, jeweils gegen SQLite und MariaDB.
+Die CI führt die Tests mit PHP 8.3 bis 8.5 aus, jeweils gegen SQLite und MariaDB.
 
 ## Skills
 
 - `.claude/skills/release` – Version bestimmen, Changelog abschließen, veröffentlichen
-- `.claude/skills/dependencies` – Pakete, PHP und Actions prüfen und aktualisieren
+- `.claude/skills/dependencies` – Pakete und Actions auflisten, aktualisieren, testen; Dependabot-PRs prüfen
+- `.claude/skills/tests` – Tests schreiben und auf Aussagekraft prüfen
 
 ## Aufbau
 
@@ -26,7 +27,7 @@ Die CI führt die Tests mit PHP 8.3 und 8.4 aus, jeweils gegen SQLite und MariaD
 | `app/Modules/<Name>/` | Funktionsbereiche mit eigenen Routen, Controllern, Views und Migrationen |
 | `app/Support/Tenancy/` | Mandantentrennung: Scopes, Traits, `TenantManager` |
 | `app/Support/` | Kleine Helfer: CSP-Nonce, HTML-Filter, Bild-Enkodierung, SRI |
-| `app/Policies/` | Rechte je Modell, registriert in `AuthServiceProvider` |
+| `app/Policies/` | Rechte je Modell, von Laravel über den Namen gefunden; Rechte ohne Modell in `AuthServiceProvider` |
 | `config/assetmanagement.php` | Module, Status, Typen und Etikettenformate |
 | `config/security.php` | CSP und Sicherheits-Header |
 | `lang/de`, `lang/en` | Alle Texte der Oberfläche |
@@ -50,8 +51,9 @@ Die CI führt die Tests mit PHP 8.3 und 8.4 aus, jeweils gegen SQLite und MariaD
 9. **Migrationen** laufen auf MariaDB und SQLite, jede Tabelle hat einen Primärschlüssel (Galera). Veröffentlichte
    Migrationen nicht ändern, sondern eine neue anlegen.
 10. **Texte immer in `lang/de` und `lang/en`.** Ändert sich die Bedienung, auch die Anleitung in beiden Sprachen.
-11. **Tests gehören dazu.** Jede neue Route bekommt einen Test, dass Unbefugte und fremde Mandanten abgewiesen werden,
-    jede Fehlerkorrektur einen, der den Fehler zeigt.
+11. **Ohne Test keine Änderung.** Jede Ergänzung und jede Korrektur bringt ihren Test im selben Commit mit. Jede neue
+    Route bekommt einen, dass Gäste, Unbefugte und fremde Mandanten abgewiesen werden, jede Fehlerkorrektur einen, der
+    ohne sie fehlschlägt. Was sich nicht automatisch testen lässt, von Hand prüfen und offen sagen.
 
 ## Vor dem Abschluss
 

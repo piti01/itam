@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Support\Tenancy\TenantManager;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 /**
  * Legt ausschließlich den Administrator-Zugang an.
@@ -26,25 +26,28 @@ class DatabaseSeeder extends Seeder
         $email = config('assetmanagement.admin.email');
         $password = config('assetmanagement.admin.password');
 
-        User::updateOrCreate(
-            ['email' => $email],
-            [
-                'name' => config('assetmanagement.admin.name'),
-                'password' => Hash::make($password ?: 'admin12345'),
-                'role' => User::ROLE_ADMIN,
-                'tenant_id' => null,
-            ]
-        );
+        $user = User::firstOrNew(['email' => $email]);
+
+        // Ohne ADMIN_PASSWORD bekommt ein neues Konto ein Zufallspasswort, ein
+        // bestehendes behält seines. Ein Standardpasswort gibt es nicht.
+        $generated = ! $password && ! $user->exists ? Str::password(20) : null;
+
+        $user->fill([
+            'name' => config('assetmanagement.admin.name'),
+            'role' => User::ROLE_ADMIN,
+            'tenant_id' => null,
+        ]);
+
+        if ($password || $generated) {
+            $user->resetPassword($password ?: $generated);
+        } else {
+            $user->save();
+        }
 
         $this->command?->info('Administrator angelegt: '.$email);
 
-        if (! $password) {
-            $this->command?->warn(
-                'ACHTUNG: Es wurde das Standardpasswort vergeben. '
-                .'Vor dem Produktivbetrieb ADMIN_PASSWORD in der .env setzen '
-                .'und den Seeder erneut ausführen – oder das Passwort sofort '
-                .'nach dem ersten Login ändern.'
-            );
+        if ($generated) {
+            $this->command?->warn('Erzeugtes Passwort (wird nur jetzt angezeigt): '.$generated);
         }
     }
 }

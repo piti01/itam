@@ -94,19 +94,14 @@ class WarrantyTypeController extends Controller
 
     protected function validateData(Request $request, ?WarrantyType $warrantyType = null): array
     {
-        // Nur globale Administratoren wählen den Mandanten frei (leer = global).
-        $user = $request->user();
-        $tenantId = $warrantyType?->tenant_id
-            ?? ($user->isAdmin()
-                ? ($request->input('tenant_id') === null ? null : (int) $request->input('tenant_id'))
-                : $user->tenant_id);
+        $tenantId = $this->tenantIdFor($request, $warrantyType);
 
         $data = $request->validate([
-            'tenant_id' => ['nullable', Rule::exists('tenants', 'id')],
+            'tenant_id' => ['nullable', 'integer', Rule::exists('tenants', 'id')],
             'name' => [
                 'required', 'string', 'max:160',
                 Rule::unique('warranty_types', 'name')
-                    ->where(fn ($q) => $tenantId === null ? $q->whereNull('tenant_id') : $q->where('tenant_id', $tenantId))
+                    ->where('tenant_id', $tenantId)
                     ->ignore($warrantyType?->id),
             ],
             'description' => ['nullable', 'string', 'max:255'],
@@ -115,12 +110,6 @@ class WarrantyTypeController extends Controller
             'validity_months' => ['required', 'integer', 'min:1', 'max:600'],
         ]);
 
-        if ($warrantyType) {
-            unset($data['tenant_id']);
-        } else {
-            $data['tenant_id'] = $tenantId;
-        }
-
-        return $data;
+        return ['tenant_id' => $tenantId] + $data;
     }
 }

@@ -15,7 +15,7 @@ return [
     'tenant_hint' => 'System administrators do not need a client.',
     'password' => 'Password',
     'password_repeat' => 'Repeat password',
-    'password_hint_edit' => 'Leave empty = unchanged. At least 12 characters, including at least one uppercase letter, one lowercase letter, one number and one special character.',
+    'password_hint_edit' => 'Leave empty = unchanged. At least 12 characters, including at least one uppercase letter, one lowercase letter, one number and one special character. A new password makes the user lose their encrypted product keys.',
     'password_hint_new' => 'At least 12 characters, including at least one uppercase letter, one lowercase letter, one number and one special character.',
     'permissions' => 'Individual rights',
     'permissions_hint' => 'For the “User” role only – administrators may do everything anyway.',

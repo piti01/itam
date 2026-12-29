@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\InventoryItem;
 use App\Support\Tenancy\BelongsToTenant;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Str;
 
 /**
  * Gerät / Asset – das zentrale Inventarobjekt.
@@ -17,7 +17,11 @@ use Illuminate\Support\Str;
  */
 class Asset extends Model
 {
-    use BelongsToTenant, HasFactory;
+    use BelongsToTenant, HasFactory, InventoryItem;
+
+    protected const TAG_CONFIG = 'asset_tag';
+
+    protected const END_COLUMN = 'warranty_until';
 
     protected $fillable = [
         'tenant_id',
@@ -55,24 +59,10 @@ class Asset extends Model
 
     protected static function booted(): void
     {
-        static::creating(function (Asset $asset) {
-            if (empty($asset->public_id)) {
-                $asset->public_id = (string) Str::uuid();
-            }
-        });
-
         // Garantie-/Support-Ende immer aus der Garantieform ableiten und in die
         // Cache-Spalte schreiben – bei jedem Anlegen und Speichern.
         static::saving(function (Asset $asset) {
             $asset->warranty_until = $asset->computeWarrantyUntil();
-        });
-
-        // asset_tag aus der ID ableiten, sofern nicht manuell vergeben.
-        static::created(function (Asset $asset) {
-            if (empty($asset->asset_tag)) {
-                $asset->asset_tag = $asset->generateAssetTag();
-                $asset->saveQuietly();
-            }
         });
     }
 
@@ -80,6 +70,8 @@ class Asset extends Model
      * Garantie-/Support-Ende, abgeleitet aus der gewählten Garantieform:
      * Kaufdatum + hinterlegte Gültigkeitsdauer (Monate). Ohne Garantieform,
      * ohne hinterlegte Dauer oder ohne Kaufdatum gibt es kein Ende (null).
+     *
+     * Gibt es den Tag im Zielmonat nicht, gilt dessen letzter (31.08. + 6 Monate = 28.02.).
      *
      * Das Ergebnis ist zeitlich stabil (verschiebt sich nicht von Tag zu Tag)
      * und wird in warranty_until zwischengespeichert, damit die Auslauf-Abfragen
@@ -102,24 +94,7 @@ class Asset extends Model
             return null;
         }
 
-        return $this->purchase_date->copy()->addMonths($type->validity_months);
-    }
-
-    public function generateAssetTag(): string
-    {
-        // Präfix des Mandanten, sonst der Systemstandard aus der Config.
-        $prefix = $this->tenant?->asset_tag_prefix
-            ?: config('assetmanagement.asset_tag.prefix', 'AM');
-
-        $pad = (int) config('assetmanagement.asset_tag.pad', 6);
-
-        return sprintf('%s-%s', $prefix, str_pad((string) $this->id, $pad, '0', STR_PAD_LEFT));
-    }
-
-    /** Routenbindung über die öffentliche UUID (QR-Link), nicht über die numerische ID. */
-    public function getRouteKeyName(): string
-    {
-        return 'public_id';
+        return $this->purchase_date->copy()->addMonthsNoOverflow($type->validity_months);
     }
 
     public function category(): BelongsTo
@@ -149,32 +124,6 @@ class Asset extends Model
         return $this->belongsToMany(VirtualAsset::class, 'asset_virtual_asset')->withTimestamps();
     }
 
-    /**
-     * Support-/Garantieende. Bemessungsgrundlage für die Auslauf-Übersicht
-     * ist das Garantiedatum.
-     */
-    public function supportEndsOn(): ?\Illuminate\Support\Carbon
-    {
-        return $this->warranty_until;
-    }
-
-    public function supportState(): string
-    {
-        $end = $this->supportEndsOn();
-
-        if (! $end) {
-            return 'unknown';
-        }
-
-        if ($end->isPast()) {
-            return 'expired';
-        }
-
-        $days = (int) config('assetmanagement.support_warning_days', 90);
-
-        return $end->lessThanOrEqualTo(now()->addDays($days)) ? 'soon' : 'active';
-    }
-
     public function ageInYears(): ?int
     {
         if (! $this->purchase_date) {
@@ -182,15 +131,6 @@ class Asset extends Model
         }
 
         return (int) abs($this->purchase_date->diffInYears(now()));
-    }
-
-    /** Geräte, deren Support innerhalb des Warnfensters ausläuft oder abgelaufen ist. */
-    public function scopeSupportExpiring(Builder $query, ?int $days = null): Builder
-    {
-        $days ??= (int) config('assetmanagement.support_warning_days', 90);
-
-        return $query->whereNotNull('warranty_until')
-            ->where('warranty_until', '<=', now()->addDays($days));
     }
 
     /** Geräte, die älter als $years Jahre sind (nach Kaufdatum). */
@@ -218,7 +158,7 @@ class Asset extends Model
             return $query;
         }
 
-        $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $term).'%';
+        $like = '%'.addcslashes($term, '\\\\%_').'%';
 
         return $query->where(function (Builder $q) use ($like) {
             $q->where('name', 'like', $like)

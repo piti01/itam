@@ -58,29 +58,14 @@
     <div class="card">
         <div class="card-header"><h3>{{ __('legal.allowed_title') }}</h3></div>
         <div class="card-body">
-            <p class="muted" style="margin-top:0">
-                Beim Speichern wird der Inhalt auf reine Textauszeichnung reduziert.
-                Nicht erlaubte Auszeichnungen werden dabei stillschweigend entfernt –
-                nach dem Speichern steht im Feld also der bereinigte Text.
-            </p>
+            <p class="muted" style="margin-top:0">{{ __('legal.allowed_intro') }}</p>
             <dl class="dl">
                 <dt>{{ __('legal.allowed') }}</dt>
-                <dd>
-                    Absätze und Überschriften (<code>p</code>, <code>h1</code>–<code>h6</code>),
-                    Listen (<code>ul</code>, <code>ol</code>, <code>li</code>),
-                    Hervorhebungen (<code>strong</code>, <code>em</code>),
-                    Tabellen (<code>table</code>, <code>tr</code>, <code>th</code>, <code>td</code>),
-                    Verweise (<code>a href</code>), <code>br</code>, <code>hr</code>
-                </dd>
+                <dd>{{ __('legal.allowed_list') }}</dd>
                 <dt>{{ __('legal.removed') }}</dt>
-                <dd>
-                    Skripte (<code>script</code>), Stilangaben (<code>style</code>, <code>style=</code>,
-                    <code>class=</code>), Ereignis-Attribute (<code>onclick=</code> usw.),
-                    eingebettete Inhalte (<code>iframe</code>, <code>object</code>),
-                    Formulare und PHP-Blöcke
-                </dd>
+                <dd>{{ __('legal.removed_list') }}</dd>
                 <dt>{{ __('legal.links') }}</dt>
-                <dd>Nur <code>http</code>, <code>https</code>, <code>mailto</code> und <code>tel</code></dd>
+                <dd>{{ __('legal.links_list') }}</dd>
             </dl>
         </div>
     </div>

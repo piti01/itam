@@ -70,9 +70,6 @@ return [
     'cycle_once' => 'one-off',
 
     // Expiry state
-    'active' => 'valid',
-    'expiring_soon' => 'expiring soon',
-    'expired' => 'expired',
 
     // Hardware links
     'linked_hardware' => 'Linked devices',
@@ -91,14 +88,4 @@ return [
     'delete_confirm' => 'Really delete “:name”?',
 
     // Templates
-    'templates' => 'Templates (virtual)',
-    'template_new' => 'New template',
-    'template_edit' => 'Edit template',
-    'template_create' => 'Create template',
-    'template_search' => 'Search templates …',
-    'template_name_placeholder' => 'e.g. Windows Server 2025',
-    'template_none' => 'No templates yet. Add recurring software/services once – type, publisher and version are then filled in automatically.',
-    'template_first' => 'Add first template',
-    'template_delete' => 'Delete template',
-    'template_delete_hint' => 'Existing assets stay unchanged – the template is only a fill-in helper.',
 ];

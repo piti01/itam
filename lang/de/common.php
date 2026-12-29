@@ -16,13 +16,11 @@ return [
     'ok' => 'OK',
     'edit' => 'Bearbeiten',
     'delete' => 'Löschen',
-    'create' => 'Anlegen',
     'search' => 'Suchen',
     'filter' => 'Filtern',
     'reset' => 'Zurücksetzen',
     'print' => 'Drucken',
     'back' => 'Zurück',
-    'view' => 'Ansehen',
     'logout' => 'Abmelden',
     'settings' => 'Einstellungen',
 
@@ -45,16 +43,12 @@ return [
     'model' => 'Modell',
     'devices' => 'Geräte',
     'users' => 'Benutzer',
-    'language' => 'Sprache',
 
     // Hinweise
     'none' => '—',
-    'required_hint' => 'Pflichtfeld',
-    'no_results' => 'Keine Einträge gefunden.',
     'choose' => '— bitte wählen —',
     'active' => 'aktiv',
     'inactive' => 'inaktiv',
-    'automatic' => 'Automatisch',
     'check_input' => 'Bitte prüfen Sie Ihre Eingaben:',
 
     // Rechtstexte (Verlinkung)

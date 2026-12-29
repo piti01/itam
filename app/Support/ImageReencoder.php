@@ -65,11 +65,7 @@ class ImageReencoder
             throw new RuntimeException('Das Bildformat wird nicht unterstützt.');
         }
 
-        try {
-            return self::render($source, $srcW, $srcH, $maxEdge);
-        } finally {
-            imagedestroy($source);
-        }
+        return self::render($source, $srcW, $srcH, $maxEdge);
     }
 
     /** Zeichnet die Quelle auf eine frische, transparente Leinwand. */
@@ -86,25 +82,21 @@ class ImageReencoder
             throw new RuntimeException('Das Bild konnte nicht neu erzeugt werden.');
         }
 
-        try {
-            // Transparenz erhalten (Logos liegen meist als PNG mit Alpha vor).
-            imagealphablending($canvas, false);
-            imagesavealpha($canvas, true);
-            imagefilledrectangle($canvas, 0, 0, $dstW, $dstH, imagecolorallocatealpha($canvas, 0, 0, 0, 127));
+        // Transparenz erhalten (Logos liegen meist als PNG mit Alpha vor).
+        imagealphablending($canvas, false);
+        imagesavealpha($canvas, true);
+        imagefilledrectangle($canvas, 0, 0, $dstW, $dstH, imagecolorallocatealpha($canvas, 0, 0, 0, 127));
 
-            imagecopyresampled($canvas, $source, 0, 0, 0, 0, $dstW, $dstH, $srcW, $srcH);
+        imagecopyresampled($canvas, $source, 0, 0, 0, 0, $dstW, $dstH, $srcW, $srcH);
 
-            ob_start();
-            $ok = imagepng($canvas, null, 6);
-            $png = (string) ob_get_clean();
+        ob_start();
+        $ok = imagepng($canvas, null, 6);
+        $png = (string) ob_get_clean();
 
-            if (! $ok || $png === '') {
-                throw new RuntimeException('Das Bild konnte nicht geschrieben werden.');
-            }
-
-            return $png;
-        } finally {
-            imagedestroy($canvas);
+        if (! $ok || $png === '') {
+            throw new RuntimeException('Das Bild konnte nicht geschrieben werden.');
         }
+
+        return $png;
     }
 }

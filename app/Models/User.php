@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use HasFactory;
 
     public const ROLE_ADMIN = 'admin';
 
@@ -95,6 +95,26 @@ class User extends Authenticatable
         return $this->hasOne(UserCryptoKey::class);
     }
 
+    /**
+     * Passwort setzen, ohne das alte zu kennen (Administrator, Seeder).
+     *
+     * Der verpackte Master Key lässt sich mit dem neuen Passwort nicht öffnen
+     * und wird deshalb verworfen. Bliebe er liegen, könnte der Benutzer weder
+     * neue Produkt-Keys speichern noch sein Passwort je wieder selbst ändern.
+     * Ist es dasselbe Passwort wie zuvor, bleibt der Schlüssel erhalten.
+     */
+    public function resetPassword(string $password): void
+    {
+        $unchanged = $this->exists && Hash::check($password, $this->password);
+
+        $this->password = $password;
+        $this->save();
+
+        if (! $unchanged) {
+            $this->cryptoKey()->delete();
+        }
+    }
+
     /** Gehört zu einem deaktivierten Mandanten und darf daher nicht hinein. */
     public function isLockedOut(): bool
     {
@@ -104,11 +124,6 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;
-    }
-
-    public function isCustomer(): bool
-    {
-        return $this->role === self::ROLE_CUSTOMER;
     }
 
     /** Administrator eines einzelnen Mandanten (Vollzugriff nur dort). */

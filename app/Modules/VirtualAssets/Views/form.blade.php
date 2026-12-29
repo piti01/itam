@@ -52,7 +52,8 @@
                         <input type="text" name="name" id="name" value="{{ old('name', $asset->name) }}" required maxlength="255"
                                autocomplete="off" placeholder="{{ __('virtual.name_placeholder') }}"
                                class="{{ $errors->has('name') ? 'is-invalid' : '' }}">
-                        <div class="suggest-box" id="name-suggest"></div>
+                        <div class="suggest-box" id="name-suggest" data-url="{{ route('templates.suggest') }}"
+                             data-kind="virtual" data-tenant="{{ $editing ? $asset->tenant_id : '' }}"></div>
                         <span class="hint">{{ __('virtual.suggest_hint') }}</span>
                         @error('name')<span class="error">{{ $message }}</span>@enderror
                     </div>
@@ -69,7 +70,7 @@
                     <div class="field">
                         <label for="category_id">{{ __('common.category') }}</label>
                         <select name="category_id" id="category_id" class="{{ $errors->has('category_id') ? 'is-invalid' : '' }}">
-                            <option value="">— keine —</option>
+                            <option value="">{{ __('common.none') }}</option>
                             @foreach ($categories as $cat)
                                 <option value="{{ $cat->id }}" data-tenant="{{ $cat->tenant_id }}"
                                         @selected((string)old('category_id', $asset->category_id) === (string)$cat->id)>
@@ -233,6 +234,7 @@
     @include('partials.crypto')
 
     @push('scripts')
+    <script src="{{ asset('js/suggest.js') }}" defer @integrity('js/suggest.js')></script>
     <script @cspNonce>
         var FIXED_TENANT = @json($editing ? $asset->tenant_id : null);
         function currentTenant() {
@@ -288,61 +290,6 @@
                 warn.style.display = 'none';
             }
         }
-
-        // Autofill aus Vorlagen für virtuelle Assets.
-        (function () {
-            var input = document.getElementById('name');
-            var box = document.getElementById('name-suggest');
-            if (!input || !box) return;
-            var SUGGEST_URL = @json(route('templates.suggest'));
-            var timer = null;
-
-            function close() { box.classList.remove('open'); box.innerHTML = ''; }
-
-            function apply(item) {
-                input.value = item.name;
-                if (item.type) { document.getElementById('type').value = item.type; applyType(); }
-                if (item.publisher) document.getElementById('publisher').value = item.publisher;
-                if (item.version) document.getElementById('version').value = item.version;
-                var cat = document.getElementById('category_id');
-                if (item.category_id && cat) {
-                    filterByTenant();
-                    cat.value = String(item.category_id);
-                }
-                close();
-            }
-
-            function render(items) {
-                if (!items.length) { close(); return; }
-                box.innerHTML = '';
-                items.forEach(function (it) {
-                    var d = document.createElement('div');
-                    d.className = 'item';
-                    var meta = [it.publisher, it.version, it.category_name].filter(Boolean).join(' · ');
-                    d.innerHTML = '<strong style="font-weight:500"></strong>' + (meta ? ' <small>– ' + meta + '</small>' : '');
-                    d.querySelector('strong').textContent = it.name;
-                    d.addEventListener('mousedown', function (e) { e.preventDefault(); apply(it); });
-                    box.appendChild(d);
-                });
-                box.classList.add('open');
-            }
-
-            input.addEventListener('input', function () {
-                var tenant = currentTenant();
-                var q = input.value.trim();
-                if (!tenant || q.length < 1) { close(); return; }
-                clearTimeout(timer);
-                timer = setTimeout(function () {
-                    fetch(SUGGEST_URL + '?kind=virtual&tenant=' + encodeURIComponent(tenant) + '&q=' + encodeURIComponent(q), {
-                        headers: { 'Accept': 'application/json' }
-                    })
-                        .then(function (r) { return r.ok ? r.json() : []; })
-                        .then(render)
-                        .catch(close);
-                }, 180);
-            });
-            input.addEventListener('blur', function () { setTimeout(close, 150); });
-        })();
 
         (function () {
             var tenantSel = document.getElementById('tenant_id');

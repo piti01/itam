@@ -13,5 +13,4 @@ return [
     'ownership_company' => 'Eigentum der',
     'ownership_private' => 'Eigentum von',
     'inventory_no' => 'Inventar-Nr.:',
-    'none_selected' => 'Keine Geräte für den Etikettendruck ausgewählt.',
 ];

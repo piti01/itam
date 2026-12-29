@@ -70,9 +70,6 @@ return [
     'cycle_once' => 'einmalig',
 
     // Ablaufzustand
-    'active' => 'gültig',
-    'expiring_soon' => 'läuft bald aus',
-    'expired' => 'abgelaufen',
 
     // Verknüpfung zu Hardware
     'linked_hardware' => 'Verknüpfte Geräte',
@@ -91,14 +88,4 @@ return [
     'delete_confirm' => '„:name" wirklich löschen?',
 
     // Vorlagen
-    'templates' => 'Vorlagen (virtuell)',
-    'template_new' => 'Neue Vorlage',
-    'template_edit' => 'Vorlage bearbeiten',
-    'template_create' => 'Vorlage anlegen',
-    'template_search' => 'Vorlagen suchen …',
-    'template_name_placeholder' => 'z. B. Windows Server 2025',
-    'template_none' => 'Noch keine Vorlagen. Lege häufig wiederkehrende Software/Dienste einmal an – beim Erfassen werden Typ, Hersteller und Version dann automatisch ausgefüllt.',
-    'template_first' => 'Erste Vorlage anlegen',
-    'template_delete' => 'Vorlage löschen',
-    'template_delete_hint' => 'Bereits erfasste Assets bleiben unverändert – die Vorlage dient nur als Ausfüllhilfe.',
 ];

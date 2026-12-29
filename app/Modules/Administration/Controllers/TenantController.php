@@ -80,11 +80,13 @@ class TenantController extends Controller
     {
         $this->authorize('delete', $tenant);
 
-        if ($tenant->assets()->exists() || $tenant->users()->exists()) {
+        // Der Fremdschlüssel löscht kaskadierend – daher alles prüfen, was verloren ginge.
+        if ($tenant->assets()->exists() || $tenant->virtualAssets()->exists() || $tenant->users()->exists()) {
             return back()->with('error', __('tenant.delete_blocked'));
         }
 
         $tenant->delete();
+        $tenant->logo_path && Storage::disk('public')->delete($tenant->logo_path);
 
         return redirect()->route('tenants.index')->with('status', __('tenant.deleted'));
     }
@@ -159,6 +161,11 @@ class TenantController extends Controller
         unset($data['logo']);
 
         $data['is_active'] = $request->boolean('is_active');
+
+        // Leer = automatisch (beim Anlegen, siehe Tenant::booted) bzw. unverändert.
+        if (empty($data['slug'])) {
+            unset($data['slug']);
+        }
 
         // Präfix immer in Großbuchstaben; leer lassen = automatisch erzeugen.
         $data['asset_tag_prefix'] = ($data['asset_tag_prefix'] ?? null)

@@ -23,8 +23,8 @@ return [
     |  Bewusst hier und nicht per env() im Seeder: Sobald die Konfiguration
     |  zwischengespeichert ist (`php artisan config:cache`), liest Laravel
     |  die .env nicht mehr ein. Ein env()-Aufruf außerhalb einer
-    |  Config-Datei liefert dann null – der Seeder würde stillschweigend
-    |  das Standardpasswort vergeben. Über die Config gelesen, funktioniert
+    |  Config-Datei liefert dann null – der Seeder würde das
+    |  gesetzte Passwort stillschweigend übergehen. Über die Config gelesen, funktioniert
     |  es in beiden Zuständen gleich.
     */
     'admin' => [

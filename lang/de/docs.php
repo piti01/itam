@@ -14,7 +14,6 @@ return [
     'contents' => 'Inhalt',
     'search_placeholder' => 'In der Anleitung suchen …',
     'search_label' => 'Anleitung durchsuchen',
-    'search_clear' => 'Suche zurücksetzen',
     'no_results' => 'Nichts gefunden. Bitte anderen Suchbegriff versuchen.',
     'match_count' => ':count Treffer',
 

@@ -13,7 +13,8 @@ class SupportEventController extends Controller
 {
     public function store(Request $request, Asset $asset): RedirectResponse
     {
-        $this->authorize('update', $asset); // Schreibrecht am Gerät = Admin
+        $this->authorize('view', $asset);
+        $this->authorize('create', SupportEvent::class);
 
         $data = $this->validateData($request);
         $data['tenant_id'] = $asset->tenant_id;
@@ -27,22 +28,20 @@ class SupportEventController extends Controller
 
     public function update(Request $request, SupportEvent $supportEvent): RedirectResponse
     {
-        $asset = $supportEvent->asset;
-        $this->authorize('update', $asset);
+        $this->authorize('update', $supportEvent);
 
         $supportEvent->update($this->validateData($request));
 
-        return redirect()->route('assets.show', $asset)->with('status', __('support.updated'));
+        return redirect()->route('assets.show', $supportEvent->asset)->with('status', __('support.updated'));
     }
 
     public function destroy(SupportEvent $supportEvent): RedirectResponse
     {
-        $asset = $supportEvent->asset;
-        $this->authorize('update', $asset);
+        $this->authorize('delete', $supportEvent);
 
         $supportEvent->delete();
 
-        return redirect()->route('assets.show', $asset)->with('status', __('support.deleted'));
+        return redirect()->route('assets.show', $supportEvent->asset)->with('status', __('support.deleted'));
     }
 
     protected function validateData(Request $request): array

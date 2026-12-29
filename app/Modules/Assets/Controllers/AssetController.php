@@ -8,7 +8,6 @@ use App\Models\Category;
 use App\Models\Location;
 use App\Models\Tenant;
 use App\Models\WarrantyType;
-use App\Modules\Assets\Support\AssetQr;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -198,15 +197,11 @@ class AssetController extends Controller
      */
     protected function validateData(Request $request, ?Asset $asset = null): array
     {
-        // Nur globale Administratoren wählen den Mandanten frei, alle anderen
-        // legen immer beim eigenen an. Bestehende Geräte behalten ihren.
-        $user = $request->user();
-        $tenantId = $asset?->tenant_id
-            ?? ($user->isAdmin() ? $request->input('tenant_id') : $user->tenant_id);
+        $tenantId = $this->tenantIdFor($request, $asset);
 
         $data = $request->validate([
             'tenant_id' => [
-                $asset ? 'sometimes' : 'required',
+                $asset ? 'sometimes' : 'required', 'integer',
                 Rule::exists('tenants', 'id'),
             ],
             'name' => ['required', 'string', 'max:255'],
@@ -215,16 +210,8 @@ class AssetController extends Controller
                 Rule::unique('assets', 'asset_tag')->ignore($asset?->id),
             ],
             // Eigene Stammdaten des Mandanten ODER globale (tenant_id NULL).
-            'category_id' => [
-                'nullable',
-                Rule::exists('categories', 'id')
-                    ->where(fn ($q) => $q->where('tenant_id', $tenantId)->orWhereNull('tenant_id')),
-            ],
-            'location_id' => [
-                'nullable',
-                Rule::exists('locations', 'id')
-                    ->where(fn ($q) => $q->where('tenant_id', $tenantId)->orWhereNull('tenant_id')),
-            ],
+            'category_id' => ['nullable', $this->existsForTenant('categories', $tenantId)],
+            'location_id' => ['nullable', $this->existsForTenant('locations', $tenantId)],
             'manufacturer' => ['nullable', 'string', 'max:255'],
             'model' => ['nullable', 'string', 'max:255'],
             // Es dürfen mehrere Seriennummern (Komma/Semikolon getrennt)
@@ -247,23 +234,12 @@ class AssetController extends Controller
             'purchase_date' => ['nullable', 'date'],
             // warranty_until wird nicht erfasst, sondern aus der Garantieform
             // abgeleitet (Asset::computeWarrantyUntil()).
-            'warranty_type_id' => [
-                'nullable',
-                Rule::exists('warranty_types', 'id')
-                    ->where(fn ($q) => $q->where('tenant_id', $tenantId)->orWhereNull('tenant_id')),
-            ],
+            'warranty_type_id' => ['nullable', $this->existsForTenant('warranty_types', $tenantId)],
             'purchase_price' => ['nullable', 'numeric', 'min:0', 'max:9999999.99'],
             'notes' => ['nullable', 'string', 'max:5000'],
         ]);
 
-        // Beim Bearbeiten den Mandanten nicht aus dem Formular übernehmen.
-        if ($asset) {
-            unset($data['tenant_id']);
-        } else {
-            $data['tenant_id'] = $tenantId;
-        }
-
-        return $data;
+        return ['tenant_id' => $tenantId] + $data;
     }
 
     /**

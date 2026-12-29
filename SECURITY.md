@@ -31,7 +31,8 @@ Korrekturen erscheinen nur als neues Release. Unterstützt wird jeweils die neue
 - Die Verschlüsselung der Produkt-Keys schützt gestohlene Datenbanken und Backups, nicht vor einem übernommenen Server,
   der verändertes JavaScript ausliefert.
 - Administratoren sehen und ändern die Daten aller Mandanten. Es gibt keine Zwei-Faktor-Anmeldung.
-- Ohne `ADMIN_PASSWORD` vergibt der Seeder ein öffentlich bekanntes Passwort. Den Wert **vor** `db:seed` setzen.
+- Hinter einem Reverse-Proxy oder Load-Balancer sieht die Anwendung nur dessen Adresse: Das Login-Limit gilt dann für
+  alle gemeinsam. Vorgesehen ist der direkte Betrieb hinter nginx oder Apache.
 - Die CSP erlaubt noch Inline-Styles.
 - Die Sicherheit des Betriebs hängt von der Installation ab: Rechte, TLS, Updates und Backups beschreibt
   [INSTALL.md](INSTALL.md).

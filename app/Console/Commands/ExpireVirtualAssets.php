@@ -43,7 +43,7 @@ class ExpireVirtualAssets extends Command
                 }
             });
 
-        $this->info("Virtuelle Assets auf „ausgelaufen" gesetzt: {$updated}.");
+        $this->info("Virtuelle Assets auf „ausgelaufen“ gesetzt: {$updated}.");
 
         return self::SUCCESS;
     }
