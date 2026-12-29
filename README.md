@@ -69,7 +69,7 @@ app/
 
 ## Voraussetzungen (Bare Metal)
 
-* **PHP ≥ 8.3** mit Extensions: `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`,
+* **PHP ≥ 8.4.1** mit Extensions: `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`,
   `xml`, `ctype`, `json`, `bcmath`, `fileinfo`, `iconv`, `gd`.
   *(Der QR-Code wird als SVG erzeugt und braucht keine Bildbibliothek. `gd`
   wird ausschließlich benötigt, um hochgeladene Mandantenlogos neu zu
@@ -195,7 +195,7 @@ server {
         # ein hochgeladenes Logo unter /storage.
         try_files $fastcgi_script_name =404;
 
-        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
         include fastcgi_params;
     }
@@ -291,8 +291,8 @@ composer install     # mit dev-Paketen
 php artisan test     # SQLite im Speicher, braucht keine .env
 ```
 
-Die CI führt die Tests bei jedem Push auf `main` und jedem Pull Request aus, mit PHP 8.3 bis
-8.5 und jeweils gegen SQLite und MariaDB. Dazu prüft sie die Abhängigkeiten auf
+Die CI führt die Tests bei jedem Push auf `main` und jedem Pull Request aus, mit PHP 8.4 und
+8.5, jeweils gegen SQLite und MariaDB. Dazu prüft sie die Abhängigkeiten auf
 bekannte Schwachstellen.
 
 Abhängigkeiten auflisten, aktualisieren und testen: `.github/dependencies.sh list`, `update` und

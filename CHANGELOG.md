@@ -34,6 +34,8 @@ Buchstaben: `2026-12`, `2026-12a`, `2026-12b`.
 
 **Für Betreiber**
 
+- **PHP 8.4.1 oder neuer ist Pflicht**, PHP 8.3 wird nicht mehr unterstützt. PHP vor dem Update der Anwendung anheben.
+- Die Symfony-Pakete, auf denen Laravel aufbaut, wechseln von 7.4 auf 8.2.
 - `MAIL_*` und `QUEUE_CONNECTION` in der `.env` haben keine Funktion und können entfallen.
 - In der nginx-Konfiguration `X-Frame-Options` auf `DENY` setzen, siehe [INSTALL.md](INSTALL.md).
 

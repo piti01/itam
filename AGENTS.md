@@ -1,6 +1,6 @@
 # Hinweise für Coding-Agenten
 
-Mandantenfähiges IT-Assetmanagement mit QR-Etiketten: PHP ab 8.3, Laravel 13, MariaDB. Oberfläche aus Blade, einer
+Mandantenfähiges IT-Assetmanagement mit QR-Etiketten: PHP ab 8.4.1, Laravel 13, MariaDB. Oberfläche aus Blade, einer
 CSS-Datei und einfachem JavaScript, ohne Build-Schritt. Code-Kommentare, Dokumentation und Commits sind auf Deutsch.
 
 ## Befehle
@@ -12,7 +12,7 @@ php artisan test --filter=AssetAccessTest
 .github/dependencies.sh check                 # Pakete, Schwachstellen, Tests, Views und Routen
 ```
 
-Die CI führt die Tests mit PHP 8.3 bis 8.5 aus, jeweils gegen SQLite und MariaDB.
+Die CI führt die Tests mit PHP 8.4 und 8.5 aus, jeweils gegen SQLite und MariaDB.
 
 ## Skills
 
