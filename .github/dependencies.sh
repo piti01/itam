@@ -33,7 +33,8 @@ list() {
     title 'Direkte Pakete'
     composer show --direct
     title 'Updates (! = erlaubt, ~ = neue Hauptversion)'
-    composer outdated --direct
+    # Auch zeigen, was erst mit einer neueren PHP-Version installierbar wäre.
+    composer outdated --direct --ignore-platform-reqs
     title 'Bekannte Schwachstellen'
     composer audit --abandoned=report || true
     title 'GitHub Actions (eingesetzt, neueste)'
