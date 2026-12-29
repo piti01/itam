@@ -5,6 +5,10 @@ Buchstaben: `2026-12`, `2026-12a`, `2026-12b`.
 
 ## Unveröffentlicht
 
+**Oberfläche**
+
+- „Neuer Benutzer“ steht ohne Pluszeichen auf der Schaltfläche und im Seitentitel.
+
 **Für Betreiber**
 
 - Update-Anleitung korrigiert: Alte Caches werden vor `composer install` gelöscht und das Eigentum danach noch einmal

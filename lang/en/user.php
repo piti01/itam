@@ -2,7 +2,7 @@
 
 return [
     'index_title' => 'Users',
-    'new' => '+ New user',
+    'new' => 'New user',
     'edit' => 'Edit user',
     'create' => 'Create user',
     'role' => 'Role',

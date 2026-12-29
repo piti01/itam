@@ -76,6 +76,12 @@ class SourceRulesTest extends TestCase
         $this->assertSame([], $this->findings('/(?<![\w>:$.])env\(["\']/', ['app', 'bootstrap', 'database', 'resources', 'routes'], '.php'));
     }
 
+    public function test_texts_do_not_start_with_a_symbol(): void
+    {
+        // Schaltflächen tragen Wörter, siehe interface.md. Der Text dient oft auch als Seitentitel.
+        $this->assertSame([], $this->findings('/=> [\'"][+＋×»›→]/u', ['lang'], '.php'));
+    }
+
     public function test_german_and_english_have_the_same_texts(): void
     {
         foreach (File::files(lang_path('de')) as $file) {

@@ -2,7 +2,7 @@
 
 return [
     'index_title' => 'Benutzer',
-    'new' => '+ Neuer Benutzer',
+    'new' => 'Neuer Benutzer',
     'edit' => 'Benutzer bearbeiten',
     'create' => 'Benutzer anlegen',
     'role' => 'Rolle',
